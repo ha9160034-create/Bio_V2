@@ -1,0 +1,3751 @@
+{
+  "schema_version": 1,
+  "oecd_reporting_standard": "Piir et al. (2018) 4-part QSAR reproducibility checklist",
+  "created_at_utc": "2026-12-12T20:54:50.402597+00:00",
+  "mode": "full",
+  "seed": 42,
+  "model_version": "tab4-v1.0.0",
+  "total_elapsed_s": 376.5,
+  "curation_protocol": {
+    "pipeline": "3-stage chembl_structure_pipeline (Checker -> Standardizer -> GetParent)",
+    "deduplication": "Post-desalt Standard InChIKey BEFORE train/val/test splitting (Fourches protocol)",
+    "canonical_tautomerization": false,
+    "inorganic_organometallic_excluded": true
+  },
+  "descriptor_specification": {
+    "fingerprint": "Morgan ECFP4 (radius=2, nbits=2048) via rdFingerprintGenerator.GetMorganGenerator",
+    "physicochemical_2d": "216 curated RDKit 2D descriptors",
+    "collinearity_pruning": "Dearden r^2 > 0.8 fitted on training fold only",
+    "scaling_imputation": "Median imputation + RobustScaler fitted on training fold only",
+    "applicability_domain": "DualAxisAD (ECFP4 Tanimoto + Robust-scaled physchem distance/10-NN sparsity + IsolationForest)"
+  },
+  "software_versions": {
+    "python": "3.12.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "rdkit": "2026.03.5",
+    "numpy": "2.2.6",
+    "pandas": "3.1.0",
+    "scikit_learn": "1.10.0",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "chembl_structure_pipeline": "1.2.4",
+    "PyTDC": "1.1.15",
+    "scipy": "1.18.1"
+  },
+  "splitting_protocols": {
+    "scaffold": "70/10/20 Bemis-Murcko scaffold split with acyclic descriptor cell partitioning <= 50",
+    "frontier": "70/10/20 Zheng et al. (2026) Structural-Frontier split (q_s = 0.5*rank(r_s) + 0.5*rank(d_s))",
+    "y_scrambling": "OECD Principle 4 label randomization check"
+  },
+  "endpoints": {
+    "caco2_wang": {
+      "endpoint": "caco2_wang",
+      "display_name": "Caco-2 Permeability (Wang)",
+      "category": "Absorption",
+      "task_type": "regression",
+      "units": "log10(cm/s)",
+      "target_transform": "identity",
+      "model_name": "XGBRegressor (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 896,
+      "target_min": -7.76,
+      "target_median": -5.1212,
+      "target_max": -3.51,
+      "curation_stats": {
+        "n_input": 910,
+        "n_valid_before_dedup": 910,
+        "n_invalid_dropped": 0,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 8,
+        "n_duplicate_groups": 14,
+        "n_duplicate_rows_removed": 14,
+        "n_ties_dropped": 0,
+        "n_output": 896,
+        "task_type": "regression",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "674f61dfbbe99211",
+        "source_datasets": [
+          "TDC caco2_wang"
+        ],
+        "dataverse_file_ids": [
+          4259569
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 627,
+          "val": 91,
+          "test": 178
+        },
+        "frontier": {
+          "train": 626,
+          "val": 90,
+          "test": 180
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 166,
+        "total_features": 2214,
+        "topliss_costello_ratio_2d": 5.4,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.5,
+      "metrics": {
+        "scaffold": {
+          "mae": 0.3495,
+          "rmse": 0.452,
+          "spearman": 0.7301,
+          "r2": 0.5954,
+          "n_test": 178,
+          "metric_scale": "identity"
+        },
+        "frontier": {
+          "mae": 0.3678,
+          "rmse": 0.4657,
+          "spearman": 0.8293,
+          "r2": 0.6751,
+          "n_test": 180,
+          "metric_scale": "identity"
+        },
+        "y_scrambling": {
+          "original_score": 0.6071746349334717,
+          "scrambled_scores": [
+            -0.11474335193634033,
+            -0.08883368968963623,
+            0.009024381637573242,
+            -0.08628964424133301,
+            -0.15623760223388672
+          ],
+          "scrambled_mean": -0.08741598129272461,
+          "scrambled_std": 0.05438239205780145,
+          "score_delta": 0.6945906162261963,
+          "n_iter": 5,
+          "task_type": "regression",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 78,
+          "n_test_out_of_domain": 100,
+          "in_domain_fraction": 0.4382,
+          "in_domain_mae": 0.3374,
+          "out_of_domain_mae": 0.359
+        }
+      },
+      "train_elapsed_s": 18.1,
+      "artifact_path": "models/tab4/admet/caco2_wang.joblib",
+      "artifact_size_bytes": 781119
+    },
+    "hia_hou": {
+      "endpoint": "hia_hou",
+      "display_name": "Human Intestinal Absorption (Hou)",
+      "category": "Absorption",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 577,
+      "positive_count": 499,
+      "negative_count": 78,
+      "positive_rate": 0.8648,
+      "imbalance_ratio": 6.4,
+      "curation_stats": {
+        "n_input": 578,
+        "n_valid_before_dedup": 577,
+        "n_invalid_dropped": 1,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 0,
+        "n_duplicate_groups": 0,
+        "n_duplicate_rows_removed": 0,
+        "n_ties_dropped": 0,
+        "n_output": 577,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "5ae3a5f569af3a8e",
+        "source_datasets": [
+          "TDC hia_hou"
+        ],
+        "dataverse_file_ids": [
+          4259591
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 404,
+          "val": 82,
+          "test": 91
+        },
+        "frontier": {
+          "train": 403,
+          "val": 58,
+          "test": 116
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 169,
+        "total_features": 2217,
+        "topliss_costello_ratio_2d": 3.41,
+        "topliss_costello_ok_2d": false
+      },
+      "threshold": 0.49,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.9868,
+          "prc_auc": 0.9968,
+          "mcc": 0.8373,
+          "balanced_accuracy": 0.9265,
+          "f1": 0.965,
+          "sensitivity": 0.9583,
+          "specificity": 0.8947,
+          "threshold": 0.49,
+          "n_test": 91,
+          "n_pos_test": 72,
+          "n_neg_test": 19,
+          "positive_rate_test": 0.7912
+        },
+        "frontier": {
+          "roc_auc": 0.8663,
+          "prc_auc": 0.9097,
+          "mcc": 0.6062,
+          "balanced_accuracy": 0.8047,
+          "f1": 0.8591,
+          "sensitivity": 0.8533,
+          "specificity": 0.7561,
+          "threshold": 0.57,
+          "n_test": 116,
+          "n_pos_test": 75,
+          "n_neg_test": 41,
+          "positive_rate_test": 0.6466
+        },
+        "y_scrambling": {
+          "original_score": 0.9919590643274855,
+          "scrambled_scores": [
+            0.19371345029239767,
+            0.6491228070175439,
+            0.4714912280701755,
+            0.41154970760233917,
+            0.6673976608187135
+          ],
+          "scrambled_mean": 0.47865497076023394,
+          "scrambled_std": 0.17345269781015363,
+          "score_delta": 0.5133040935672515,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 28,
+          "n_test_out_of_domain": 63,
+          "in_domain_fraction": 0.3077,
+          "in_domain_roc_auc": 1.0,
+          "out_of_domain_roc_auc": 0.9819
+        }
+      },
+      "train_elapsed_s": 10.14,
+      "artifact_path": "models/tab4/admet/hia_hou.joblib",
+      "artifact_size_bytes": 519199
+    },
+    "pgp_broccatelli": {
+      "endpoint": "pgp_broccatelli",
+      "display_name": "P-glycoprotein Inhibition (Broccatelli)",
+      "category": "Absorption",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 1212,
+      "positive_count": 647,
+      "negative_count": 565,
+      "positive_rate": 0.5338,
+      "imbalance_ratio": 1.15,
+      "curation_stats": {
+        "n_input": 1219,
+        "n_valid_before_dedup": 1219,
+        "n_invalid_dropped": 0,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 0,
+        "n_duplicate_groups": 7,
+        "n_duplicate_rows_removed": 7,
+        "n_ties_dropped": 0,
+        "n_output": 1212,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "590efa7227a3cbd0",
+        "source_datasets": [
+          "TDC pgp_broccatelli"
+        ],
+        "dataverse_file_ids": [
+          4259597
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 849,
+          "val": 121,
+          "test": 242
+        },
+        "frontier": {
+          "train": 848,
+          "val": 121,
+          "test": 243
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 164,
+        "total_features": 2212,
+        "topliss_costello_ratio_2d": 7.39,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.73,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.9622,
+          "prc_auc": 0.9661,
+          "mcc": 0.776,
+          "balanced_accuracy": 0.8859,
+          "f1": 0.8793,
+          "sensitivity": 0.8226,
+          "specificity": 0.9492,
+          "threshold": 0.73,
+          "n_test": 242,
+          "n_pos_test": 124,
+          "n_neg_test": 118,
+          "positive_rate_test": 0.5124
+        },
+        "frontier": {
+          "roc_auc": 0.8937,
+          "prc_auc": 0.8421,
+          "mcc": 0.5886,
+          "balanced_accuracy": 0.7886,
+          "f1": 0.7215,
+          "sensitivity": 0.6951,
+          "specificity": 0.882,
+          "threshold": 0.41,
+          "n_test": 243,
+          "n_pos_test": 82,
+          "n_neg_test": 161,
+          "positive_rate_test": 0.3374
+        },
+        "y_scrambling": {
+          "original_score": 0.9511344997266266,
+          "scrambled_scores": [
+            0.5362219792236195,
+            0.4627528704209951,
+            0.3074767632586113,
+            0.5189311098961181,
+            0.5987561509021323
+          ],
+          "scrambled_mean": 0.4848277747402953,
+          "scrambled_std": 0.09871652272277404,
+          "score_delta": 0.46630672498633124,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 141,
+          "n_test_out_of_domain": 101,
+          "in_domain_fraction": 0.5826,
+          "in_domain_roc_auc": 0.9742,
+          "out_of_domain_roc_auc": 0.9125
+        }
+      },
+      "train_elapsed_s": 20.99,
+      "artifact_path": "models/tab4/admet/pgp_broccatelli.joblib",
+      "artifact_size_bytes": 822715
+    },
+    "bbb_martins": {
+      "endpoint": "bbb_martins",
+      "display_name": "Blood-Brain Barrier Penetration (Martins)",
+      "category": "Distribution",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 1950,
+      "positive_count": 1489,
+      "negative_count": 461,
+      "positive_rate": 0.7636,
+      "imbalance_ratio": 3.23,
+      "curation_stats": {
+        "n_input": 2039,
+        "n_valid_before_dedup": 2037,
+        "n_invalid_dropped": 2,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 102,
+        "n_duplicate_groups": 70,
+        "n_duplicate_rows_removed": 87,
+        "n_ties_dropped": 11,
+        "n_output": 1950,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "fc8cb27baa7da2a4",
+        "source_datasets": [
+          "TDC bbb_martins"
+        ],
+        "dataverse_file_ids": [
+          4259566
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 1365,
+          "val": 195,
+          "test": 390
+        },
+        "frontier": {
+          "train": 1365,
+          "val": 195,
+          "test": 390
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 164,
+        "total_features": 2212,
+        "topliss_costello_ratio_2d": 11.89,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.45,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.9108,
+          "prc_auc": 0.9777,
+          "mcc": 0.5702,
+          "balanced_accuracy": 0.7451,
+          "f1": 0.9391,
+          "sensitivity": 0.9664,
+          "specificity": 0.5238,
+          "threshold": 0.45,
+          "n_test": 390,
+          "n_pos_test": 327,
+          "n_neg_test": 63,
+          "positive_rate_test": 0.8385
+        },
+        "frontier": {
+          "roc_auc": 0.8454,
+          "prc_auc": 0.8484,
+          "mcc": 0.56,
+          "balanced_accuracy": 0.7814,
+          "f1": 0.7644,
+          "sensitivity": 0.869,
+          "specificity": 0.6937,
+          "threshold": 0.43,
+          "n_test": 390,
+          "n_pos_test": 168,
+          "n_neg_test": 222,
+          "positive_rate_test": 0.4308
+        },
+        "y_scrambling": {
+          "original_score": 0.9061938740837824,
+          "scrambled_scores": [
+            0.4936410853842047,
+            0.5677637007912237,
+            0.4578661230037377,
+            0.43883792048929665,
+            0.570870346099704
+          ],
+          "scrambled_mean": 0.5057958351536334,
+          "scrambled_std": 0.05477785306394291,
+          "score_delta": 0.400398038930149,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 240,
+          "n_test_out_of_domain": 150,
+          "in_domain_fraction": 0.6154,
+          "in_domain_roc_auc": 0.9014,
+          "out_of_domain_roc_auc": 0.9242
+        }
+      },
+      "train_elapsed_s": 28.94,
+      "artifact_path": "models/tab4/admet/bbb_martins.joblib",
+      "artifact_size_bytes": 1119017
+    },
+    "vdss_lombardo": {
+      "endpoint": "vdss_lombardo",
+      "display_name": "Volume of Distribution at Steady State (Lombardo)",
+      "category": "Distribution",
+      "task_type": "regression",
+      "units": "L/kg",
+      "target_transform": "log10",
+      "model_name": "XGBRegressor (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 1110,
+      "target_min": 0.01,
+      "target_median": 0.955,
+      "target_max": 700.0,
+      "curation_stats": {
+        "n_input": 1130,
+        "n_valid_before_dedup": 1129,
+        "n_invalid_dropped": 1,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 4,
+        "n_duplicate_groups": 19,
+        "n_duplicate_rows_removed": 19,
+        "n_ties_dropped": 0,
+        "n_output": 1110,
+        "task_type": "regression",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "6ab32977434a59b0",
+        "source_datasets": [
+          "TDC vdss_lombardo"
+        ],
+        "dataverse_file_ids": [
+          4267387
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 777,
+          "val": 111,
+          "test": 222
+        },
+        "frontier": {
+          "train": 777,
+          "val": 111,
+          "test": 222
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 161,
+        "total_features": 2209,
+        "topliss_costello_ratio_2d": 6.89,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.5,
+      "metrics": {
+        "scaffold": {
+          "mae": 0.3529,
+          "rmse": 0.4812,
+          "spearman": 0.6944,
+          "r2": 0.4726,
+          "n_test": 222,
+          "metric_scale": "log10",
+          "mae_raw_units": 2.4205,
+          "rmse_raw_units": 7.0448
+        },
+        "frontier": {
+          "mae": 0.553,
+          "rmse": 0.6866,
+          "spearman": 0.4194,
+          "r2": 0.1037,
+          "n_test": 222,
+          "metric_scale": "log10",
+          "mae_raw_units": 3.4653,
+          "rmse_raw_units": 8.4057
+        },
+        "y_scrambling": {
+          "original_score": 0.43907803297042847,
+          "scrambled_scores": [
+            -0.09735119342803955,
+            -0.043857574462890625,
+            -0.04995012283325195,
+            -0.20649480819702148,
+            -0.06059753894805908
+          ],
+          "scrambled_mean": -0.09165024757385254,
+          "scrambled_std": 0.06034746822830671,
+          "score_delta": 0.530728280544281,
+          "n_iter": 5,
+          "task_type": "regression",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 87,
+          "n_test_out_of_domain": 135,
+          "in_domain_fraction": 0.3919,
+          "in_domain_mae": 0.3052,
+          "out_of_domain_mae": 0.3836
+        }
+      },
+      "train_elapsed_s": 20.67,
+      "artifact_path": "models/tab4/admet/vdss_lombardo.joblib",
+      "artifact_size_bytes": 860050
+    },
+    "cyp2c9_veith": {
+      "endpoint": "cyp2c9_veith",
+      "display_name": "CYP2C9 Inhibition (Veith)",
+      "category": "Metabolism",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 12015,
+      "positive_count": 4028,
+      "negative_count": 7987,
+      "positive_rate": 0.3352,
+      "imbalance_ratio": 1.98,
+      "curation_stats": {
+        "n_input": 12092,
+        "n_valid_before_dedup": 12051,
+        "n_invalid_dropped": 41,
+        "n_excluded_inorganic_organometallic": 41,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 454,
+        "n_duplicate_groups": 31,
+        "n_duplicate_rows_removed": 36,
+        "n_ties_dropped": 2,
+        "n_output": 12015,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "1ce7983b996b9bf5",
+        "source_datasets": [
+          "TDC cyp2c9_veith"
+        ],
+        "dataverse_file_ids": [
+          4259577
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 8410,
+          "val": 1202,
+          "test": 2403
+        },
+        "frontier": {
+          "train": 8409,
+          "val": 1202,
+          "test": 2404
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 177,
+        "total_features": 2225,
+        "topliss_costello_ratio_2d": 67.88,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.45,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.9109,
+          "prc_auc": 0.816,
+          "mcc": 0.6561,
+          "balanced_accuracy": 0.8425,
+          "f1": 0.7628,
+          "sensitivity": 0.831,
+          "specificity": 0.8541,
+          "threshold": 0.45,
+          "n_test": 2403,
+          "n_pos_test": 710,
+          "n_neg_test": 1693,
+          "positive_rate_test": 0.2955
+        },
+        "frontier": {
+          "roc_auc": 0.8593,
+          "prc_auc": 0.7704,
+          "mcc": 0.575,
+          "balanced_accuracy": 0.793,
+          "f1": 0.755,
+          "sensitivity": 0.8227,
+          "specificity": 0.7633,
+          "threshold": 0.61,
+          "n_test": 2404,
+          "n_pos_test": 959,
+          "n_neg_test": 1445,
+          "positive_rate_test": 0.3989
+        },
+        "y_scrambling": {
+          "original_score": 0.8949427218954602,
+          "scrambled_scores": [
+            0.5063488432069083,
+            0.4218014525427818,
+            0.5110600400988328,
+            0.44852457925342964,
+            0.45974684492067586
+          ],
+          "scrambled_mean": 0.4694963520045256,
+          "scrambled_std": 0.03433749510721493,
+          "score_delta": 0.4254463698909346,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 1496,
+          "n_test_out_of_domain": 907,
+          "in_domain_fraction": 0.6226,
+          "in_domain_roc_auc": 0.9164,
+          "out_of_domain_roc_auc": 0.9052
+        }
+      },
+      "train_elapsed_s": 187.09,
+      "artifact_path": "models/tab4/admet/cyp2c9_veith.joblib",
+      "artifact_size_bytes": 4865459
+    },
+    "cyp2d6_veith": {
+      "endpoint": "cyp2d6_veith",
+      "display_name": "CYP2D6 Inhibition (Veith)",
+      "category": "Metabolism",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 13050,
+      "positive_count": 2496,
+      "negative_count": 10554,
+      "positive_rate": 0.1913,
+      "imbalance_ratio": 4.23,
+      "curation_stats": {
+        "n_input": 13130,
+        "n_valid_before_dedup": 13091,
+        "n_invalid_dropped": 39,
+        "n_excluded_inorganic_organometallic": 39,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 466,
+        "n_duplicate_groups": 33,
+        "n_duplicate_rows_removed": 41,
+        "n_ties_dropped": 5,
+        "n_output": 13050,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "dab4afe8892f2c4b",
+        "source_datasets": [
+          "TDC cyp2d6_veith"
+        ],
+        "dataverse_file_ids": [
+          4259580
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 9135,
+          "val": 1305,
+          "test": 2610
+        },
+        "frontier": {
+          "train": 9134,
+          "val": 1305,
+          "test": 2611
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 177,
+        "total_features": 2225,
+        "topliss_costello_ratio_2d": 73.73,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.51,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.8724,
+          "prc_auc": 0.6814,
+          "mcc": 0.4998,
+          "balanced_accuracy": 0.7754,
+          "f1": 0.5939,
+          "sensitivity": 0.6819,
+          "specificity": 0.8689,
+          "threshold": 0.51,
+          "n_test": 2610,
+          "n_pos_test": 459,
+          "n_neg_test": 2151,
+          "positive_rate_test": 0.1759
+        },
+        "frontier": {
+          "roc_auc": 0.7891,
+          "prc_auc": 0.5096,
+          "mcc": 0.3821,
+          "balanced_accuracy": 0.6741,
+          "f1": 0.4774,
+          "sensitivity": 0.4286,
+          "specificity": 0.9197,
+          "threshold": 0.57,
+          "n_test": 2611,
+          "n_pos_test": 469,
+          "n_neg_test": 2142,
+          "positive_rate_test": 0.1796
+        },
+        "y_scrambling": {
+          "original_score": 0.8491252485290826,
+          "scrambled_scores": [
+            0.47012485452882535,
+            0.5104673410249476,
+            0.43728812357630686,
+            0.4775931344695531,
+            0.47983711279852603
+          ],
+          "scrambled_mean": 0.47506211327963177,
+          "scrambled_std": 0.023383702283625938,
+          "score_delta": 0.3740631352494508,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 1736,
+          "n_test_out_of_domain": 874,
+          "in_domain_fraction": 0.6651,
+          "in_domain_roc_auc": 0.8966,
+          "out_of_domain_roc_auc": 0.8199
+        }
+      },
+      "train_elapsed_s": 195.11,
+      "artifact_path": "models/tab4/admet/cyp2d6_veith.joblib",
+      "artifact_size_bytes": 5284356
+    },
+    "cyp3a4_veith": {
+      "endpoint": "cyp3a4_veith",
+      "display_name": "CYP3A4 Inhibition (Veith)",
+      "category": "Metabolism",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 12260,
+      "positive_count": 5104,
+      "negative_count": 7156,
+      "positive_rate": 0.4163,
+      "imbalance_ratio": 1.4,
+      "curation_stats": {
+        "n_input": 12328,
+        "n_valid_before_dedup": 12287,
+        "n_invalid_dropped": 41,
+        "n_excluded_inorganic_organometallic": 41,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 468,
+        "n_duplicate_groups": 24,
+        "n_duplicate_rows_removed": 27,
+        "n_ties_dropped": 1,
+        "n_output": 12260,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "fabba64ac1dfdc92",
+        "source_datasets": [
+          "TDC cyp3a4_veith"
+        ],
+        "dataverse_file_ids": [
+          4259582
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 8582,
+          "val": 1228,
+          "test": 2450
+        },
+        "frontier": {
+          "train": 8582,
+          "val": 1226,
+          "test": 2452
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 178,
+        "total_features": 2226,
+        "topliss_costello_ratio_2d": 68.88,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.35,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.9023,
+          "prc_auc": 0.884,
+          "mcc": 0.5965,
+          "balanced_accuracy": 0.7942,
+          "f1": 0.7936,
+          "sensitivity": 0.9131,
+          "specificity": 0.6754,
+          "threshold": 0.35,
+          "n_test": 2450,
+          "n_pos_test": 1116,
+          "n_neg_test": 1334,
+          "positive_rate_test": 0.4555
+        },
+        "frontier": {
+          "roc_auc": 0.8428,
+          "prc_auc": 0.7867,
+          "mcc": 0.5274,
+          "balanced_accuracy": 0.7629,
+          "f1": 0.7503,
+          "sensitivity": 0.8765,
+          "specificity": 0.6492,
+          "threshold": 0.45,
+          "n_test": 2452,
+          "n_pos_test": 1061,
+          "n_neg_test": 1391,
+          "positive_rate_test": 0.4327
+        },
+        "y_scrambling": {
+          "original_score": 0.8809664388235989,
+          "scrambled_scores": [
+            0.4586167937536608,
+            0.4659488132277947,
+            0.5849343473424579,
+            0.5554282670492711,
+            0.4997323246978661
+          ],
+          "scrambled_mean": 0.5129321092142101,
+          "scrambled_std": 0.049642851716683895,
+          "score_delta": 0.36803432960938887,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 1633,
+          "n_test_out_of_domain": 817,
+          "in_domain_fraction": 0.6665,
+          "in_domain_roc_auc": 0.9116,
+          "out_of_domain_roc_auc": 0.877
+        }
+      },
+      "train_elapsed_s": 183.72,
+      "artifact_path": "models/tab4/admet/cyp3a4_veith.joblib",
+      "artifact_size_bytes": 4977215
+    },
+    "half_life_obach": {
+      "endpoint": "half_life_obach",
+      "display_name": "Elimination Half-Life (Obach)",
+      "category": "Excretion",
+      "task_type": "regression",
+      "units": "hours",
+      "target_transform": "log10",
+      "model_name": "XGBRegressor (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 665,
+      "target_min": 0.065,
+      "target_median": 4.2,
+      "target_max": 1200.0,
+      "curation_stats": {
+        "n_input": 667,
+        "n_valid_before_dedup": 667,
+        "n_invalid_dropped": 0,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 8,
+        "n_duplicate_groups": 2,
+        "n_duplicate_rows_removed": 2,
+        "n_ties_dropped": 0,
+        "n_output": 665,
+        "task_type": "regression",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "066a5c2eefbf4e3b",
+        "source_datasets": [
+          "TDC half_life_obach"
+        ],
+        "dataverse_file_ids": [
+          4266799
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 465,
+          "val": 93,
+          "test": 107
+        },
+        "frontier": {
+          "train": 465,
+          "val": 66,
+          "test": 134
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 166,
+        "total_features": 2214,
+        "topliss_costello_ratio_2d": 4.01,
+        "topliss_costello_ok_2d": false
+      },
+      "threshold": 0.5,
+      "metrics": {
+        "scaffold": {
+          "mae": 0.4509,
+          "rmse": 0.6423,
+          "spearman": 0.4947,
+          "r2": 0.2107,
+          "n_test": 107,
+          "metric_scale": "log10",
+          "mae_raw_units": 45.2972,
+          "rmse_raw_units": 172.962
+        },
+        "frontier": {
+          "mae": 0.5388,
+          "rmse": 0.7131,
+          "spearman": 0.1383,
+          "r2": -0.1275,
+          "n_test": 134,
+          "metric_scale": "log10",
+          "mae_raw_units": 32.6455,
+          "rmse_raw_units": 141.1394
+        },
+        "y_scrambling": {
+          "original_score": 0.20522284507751465,
+          "scrambled_scores": [
+            -0.19386029243469238,
+            -0.2047661542892456,
+            -0.08134877681732178,
+            -0.17715203762054443,
+            -0.1815018653869629
+          ],
+          "scrambled_mean": -0.1677258253097534,
+          "scrambled_std": 0.0442597415442395,
+          "score_delta": 0.3729486703872681,
+          "n_iter": 5,
+          "task_type": "regression",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 35,
+          "n_test_out_of_domain": 72,
+          "in_domain_fraction": 0.3271,
+          "in_domain_mae": 0.3262,
+          "out_of_domain_mae": 0.5115
+        }
+      },
+      "train_elapsed_s": 15.0,
+      "artifact_path": "models/tab4/admet/half_life_obach.joblib",
+      "artifact_size_bytes": 659950
+    },
+    "clearance_microsome_az": {
+      "endpoint": "clearance_microsome_az",
+      "display_name": "Microsomal Clearance (AstraZeneca)",
+      "category": "Excretion",
+      "task_type": "regression",
+      "units": "uL/min/mg",
+      "target_transform": "log10",
+      "model_name": "XGBRegressor (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 1102,
+      "target_min": 3.0,
+      "target_median": 12.735,
+      "target_max": 150.0,
+      "curation_stats": {
+        "n_input": 1102,
+        "n_valid_before_dedup": 1102,
+        "n_invalid_dropped": 0,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 0,
+        "n_duplicate_groups": 0,
+        "n_duplicate_rows_removed": 0,
+        "n_ties_dropped": 0,
+        "n_output": 1102,
+        "task_type": "regression",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "288f5aaedcc0a365",
+        "source_datasets": [
+          "TDC clearance_microsome_az"
+        ],
+        "dataverse_file_ids": [
+          4266186
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 772,
+          "val": 110,
+          "test": 220
+        },
+        "frontier": {
+          "train": 771,
+          "val": 110,
+          "test": 221
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 164,
+        "total_features": 2212,
+        "topliss_costello_ratio_2d": 6.72,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.5,
+      "metrics": {
+        "scaffold": {
+          "mae": 0.3392,
+          "rmse": 0.4241,
+          "spearman": 0.6806,
+          "r2": 0.4725,
+          "n_test": 220,
+          "metric_scale": "log10",
+          "mae_raw_units": 21.4761,
+          "rmse_raw_units": 37.0622
+        },
+        "frontier": {
+          "mae": 0.4407,
+          "rmse": 0.5209,
+          "spearman": 0.41,
+          "r2": 0.1737,
+          "n_test": 221,
+          "metric_scale": "log10",
+          "mae_raw_units": 29.8699,
+          "rmse_raw_units": 48.1309
+        },
+        "y_scrambling": {
+          "original_score": 0.38539254665374756,
+          "scrambled_scores": [
+            0.10425198078155518,
+            -0.12453627586364746,
+            -0.16082918643951416,
+            -0.11394739151000977,
+            -0.08541691303253174
+          ],
+          "scrambled_mean": -0.0760955572128296,
+          "scrambled_std": 0.09335006656660474,
+          "score_delta": 0.4614881038665771,
+          "n_iter": 5,
+          "task_type": "regression",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 132,
+          "n_test_out_of_domain": 88,
+          "in_domain_fraction": 0.6,
+          "in_domain_mae": 0.2935,
+          "out_of_domain_mae": 0.4077
+        }
+      },
+      "train_elapsed_s": 21.25,
+      "artifact_path": "models/tab4/admet/clearance_microsome_az.joblib",
+      "artifact_size_bytes": 913724
+    },
+    "clearance_hepatocyte_az": {
+      "endpoint": "clearance_hepatocyte_az",
+      "display_name": "Hepatocyte Clearance (AstraZeneca)",
+      "category": "Excretion",
+      "task_type": "regression",
+      "units": "uL/min/10^6 cells",
+      "target_transform": "log10",
+      "model_name": "XGBRegressor (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 1020,
+      "target_min": 3.0,
+      "target_median": 21.0,
+      "target_max": 150.0,
+      "curation_stats": {
+        "n_input": 1213,
+        "n_valid_before_dedup": 1213,
+        "n_invalid_dropped": 0,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 0,
+        "n_duplicate_groups": 193,
+        "n_duplicate_rows_removed": 193,
+        "n_ties_dropped": 0,
+        "n_output": 1020,
+        "task_type": "regression",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "6253d792bbf58e85",
+        "source_datasets": [
+          "TDC clearance_hepatocyte_az"
+        ],
+        "dataverse_file_ids": [
+          4266187
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 714,
+          "val": 102,
+          "test": 204
+        },
+        "frontier": {
+          "train": 714,
+          "val": 102,
+          "test": 204
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 163,
+        "total_features": 2211,
+        "topliss_costello_ratio_2d": 6.26,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.5,
+      "metrics": {
+        "scaffold": {
+          "mae": 0.4406,
+          "rmse": 0.5411,
+          "spearman": 0.4083,
+          "r2": 0.1113,
+          "n_test": 204,
+          "metric_scale": "log10",
+          "mae_raw_units": 33.0837,
+          "rmse_raw_units": 49.6701
+        },
+        "frontier": {
+          "mae": 0.4531,
+          "rmse": 0.5509,
+          "spearman": 0.3038,
+          "r2": 0.054,
+          "n_test": 204,
+          "metric_scale": "log10",
+          "mae_raw_units": 30.8463,
+          "rmse_raw_units": 49.6084
+        },
+        "y_scrambling": {
+          "original_score": 0.13772404193878174,
+          "scrambled_scores": [
+            -0.13506972789764404,
+            -0.10554945468902588,
+            0.034261107444763184,
+            -0.1301114559173584,
+            -0.10815751552581787
+          ],
+          "scrambled_mean": -0.0889254093170166,
+          "scrambled_std": 0.06268451049101915,
+          "score_delta": 0.22664945125579833,
+          "n_iter": 5,
+          "task_type": "regression",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_in_domain": 83,
+          "n_test_out_of_domain": 121,
+          "in_domain_fraction": 0.4069,
+          "in_domain_mae": 0.3947,
+          "out_of_domain_mae": 0.4721
+        }
+      },
+      "train_elapsed_s": 19.37,
+      "artifact_path": "models/tab4/admet/clearance_hepatocyte_az.joblib",
+      "artifact_size_bytes": 840333
+    },
+    "herg": {
+      "endpoint": "herg",
+      "display_name": "hERG Potassium Channel Blockade (IC50 <= 10 uM)",
+      "category": "Cardiotoxicity",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "MBDS-XGBoost (7 balanced bags) + ISE-map",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 12873,
+      "positive_count": 6448,
+      "negative_count": 6425,
+      "positive_rate": 0.5009,
+      "imbalance_ratio": 1.0,
+      "curation_stats": {
+        "n_input": 14100,
+        "n_valid_before_dedup": 13941,
+        "n_invalid_dropped": 159,
+        "n_excluded_inorganic_organometallic": 4,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 309,
+        "n_duplicate_groups": 849,
+        "n_duplicate_rows_removed": 1068,
+        "n_ties_dropped": 79,
+        "n_output": 12873,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "cc3a3405cbe7209c",
+        "source_datasets": [
+          "TDC herg_karim (CardioTox <10 uM)",
+          "TDC herg (Wang <10 uM)"
+        ],
+        "dataverse_file_ids": [
+          6822246,
+          4259588
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 9023,
+          "val": 1295,
+          "test": 2555
+        },
+        "frontier": {
+          "train": 9009,
+          "val": 1289,
+          "test": 2575
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 171,
+        "total_features": 2219,
+        "topliss_costello_ratio_2d": 75.28,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.49,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.8525,
+          "prc_auc": 0.8499,
+          "mcc": 0.5415,
+          "balanced_accuracy": 0.771,
+          "f1": 0.7617,
+          "sensitivity": 0.7695,
+          "specificity": 0.7724,
+          "threshold": 0.49,
+          "n_test": 2555,
+          "n_pos_test": 1215,
+          "n_neg_test": 1340,
+          "positive_rate_test": 0.4755
+        },
+        "frontier": {
+          "roc_auc": 0.7806,
+          "prc_auc": 0.7406,
+          "mcc": 0.4113,
+          "balanced_accuracy": 0.7074,
+          "f1": 0.6845,
+          "sensitivity": 0.7417,
+          "specificity": 0.6731,
+          "threshold": 0.47,
+          "n_test": 2575,
+          "n_pos_test": 1119,
+          "n_neg_test": 1456,
+          "positive_rate_test": 0.4346
+        },
+        "y_scrambling": {
+          "original_score": 0.8246007616239789,
+          "scrambled_scores": [
+            0.5257232356734844,
+            0.47879767827529024,
+            0.4419593391069344,
+            0.5459947177691789,
+            0.4721727780848842
+          ],
+          "scrambled_mean": 0.49292954978195447,
+          "scrambled_std": 0.03773553664037592,
+          "score_delta": 0.3316712118420244,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_evaluated": 500,
+          "n_test_in_domain": 364,
+          "n_test_out_of_domain": 136,
+          "in_domain_fraction": 0.728,
+          "in_domain_roc_auc": 0.8633,
+          "out_of_domain_roc_auc": 0.7632
+        }
+      },
+      "train_elapsed_s": 157.76,
+      "artifact_path": "models/tab4/toxicity/herg.joblib",
+      "artifact_size_bytes": 7935158
+    },
+    "dili": {
+      "endpoint": "dili",
+      "display_name": "Drug-Induced Liver Injury (DILIrank/DILIst)",
+      "category": "Hepatotoxicity",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 471,
+      "positive_count": 235,
+      "negative_count": 236,
+      "positive_rate": 0.4989,
+      "imbalance_ratio": 1.0,
+      "curation_stats": {
+        "n_input": 475,
+        "n_valid_before_dedup": 471,
+        "n_invalid_dropped": 4,
+        "n_excluded_inorganic_organometallic": 4,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 7,
+        "n_duplicate_groups": 0,
+        "n_duplicate_rows_removed": 0,
+        "n_ties_dropped": 0,
+        "n_output": 471,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "4a707cc0c30b1507",
+        "source_datasets": [
+          "TDC dili"
+        ],
+        "dataverse_file_ids": [
+          4259585
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 360,
+          "val": 47,
+          "test": 64
+        },
+        "frontier": {
+          "train": 330,
+          "val": 47,
+          "test": 94
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 170,
+        "total_features": 2218,
+        "topliss_costello_ratio_2d": 2.77,
+        "topliss_costello_ok_2d": false
+      },
+      "threshold": 0.71,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.8472,
+          "prc_auc": 0.8806,
+          "mcc": 0.5759,
+          "balanced_accuracy": 0.7897,
+          "f1": 0.7879,
+          "sensitivity": 0.7222,
+          "specificity": 0.8571,
+          "threshold": 0.71,
+          "n_test": 64,
+          "n_pos_test": 36,
+          "n_neg_test": 28,
+          "positive_rate_test": 0.5625
+        },
+        "frontier": {
+          "roc_auc": 0.8865,
+          "prc_auc": 0.9474,
+          "mcc": 0.4329,
+          "balanced_accuracy": 0.7245,
+          "f1": 0.6667,
+          "sensitivity": 0.5156,
+          "specificity": 0.9333,
+          "threshold": 0.73,
+          "n_test": 94,
+          "n_pos_test": 64,
+          "n_neg_test": 30,
+          "positive_rate_test": 0.6809
+        },
+        "y_scrambling": {
+          "original_score": 0.8234126984126984,
+          "scrambled_scores": [
+            0.3819444444444444,
+            0.4474206349206349,
+            0.5367063492063493,
+            0.6180555555555556,
+            0.623015873015873
+          ],
+          "scrambled_mean": 0.5214285714285715,
+          "scrambled_std": 0.09468174137158633,
+          "score_delta": 0.3019841269841269,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_evaluated": 64,
+          "n_test_in_domain": 16,
+          "n_test_out_of_domain": 48,
+          "in_domain_fraction": 0.25,
+          "in_domain_roc_auc": 0.8545,
+          "out_of_domain_roc_auc": 0.8348
+        }
+      },
+      "train_elapsed_s": 9.84,
+      "artifact_path": "models/tab4/toxicity/dili.joblib",
+      "artifact_size_bytes": 502732
+    },
+    "ames": {
+      "endpoint": "ames",
+      "display_name": "Ames Bacterial Mutagenicity (Xu/Hansen)",
+      "category": "Genotoxicity",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 7245,
+      "positive_count": 3944,
+      "negative_count": 3301,
+      "positive_rate": 0.5444,
+      "imbalance_ratio": 1.19,
+      "curation_stats": {
+        "n_input": 7278,
+        "n_valid_before_dedup": 7277,
+        "n_invalid_dropped": 1,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 0,
+        "n_duplicate_groups": 30,
+        "n_duplicate_rows_removed": 32,
+        "n_ties_dropped": 2,
+        "n_output": 7245,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "9261eeb720e5467c",
+        "source_datasets": [
+          "TDC ames"
+        ],
+        "dataverse_file_ids": [
+          4259564
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 5092,
+          "val": 1409,
+          "test": 744
+        },
+        "frontier": {
+          "train": 5031,
+          "val": 728,
+          "test": 1486
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 174,
+        "total_features": 2222,
+        "topliss_costello_ratio_2d": 41.64,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.33,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.857,
+          "prc_auc": 0.8779,
+          "mcc": 0.5756,
+          "balanced_accuracy": 0.7797,
+          "f1": 0.8227,
+          "sensitivity": 0.8786,
+          "specificity": 0.6807,
+          "threshold": 0.33,
+          "n_test": 744,
+          "n_pos_test": 412,
+          "n_neg_test": 332,
+          "positive_rate_test": 0.5538
+        },
+        "frontier": {
+          "roc_auc": 0.7192,
+          "prc_auc": 0.7321,
+          "mcc": 0.2888,
+          "balanced_accuracy": 0.6442,
+          "f1": 0.6513,
+          "sensitivity": 0.6703,
+          "specificity": 0.6182,
+          "threshold": 0.47,
+          "n_test": 1486,
+          "n_pos_test": 737,
+          "n_neg_test": 749,
+          "positive_rate_test": 0.496
+        },
+        "y_scrambling": {
+          "original_score": 0.8306563633173472,
+          "scrambled_scores": [
+            0.5138978243069364,
+            0.5151954907006667,
+            0.4850567317814949,
+            0.42579175927009005,
+            0.6227373084571295
+          ],
+          "scrambled_mean": 0.5125358229032635,
+          "scrambled_std": 0.06392640975898707,
+          "score_delta": 0.31812054041408366,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_evaluated": 500,
+          "n_test_in_domain": 362,
+          "n_test_out_of_domain": 138,
+          "in_domain_fraction": 0.724,
+          "in_domain_roc_auc": 0.8646,
+          "out_of_domain_roc_auc": 0.8195
+        }
+      },
+      "train_elapsed_s": 48.46,
+      "artifact_path": "models/tab4/toxicity/ames.joblib",
+      "artifact_size_bytes": 2790820
+    },
+    "ld50_zhu": {
+      "endpoint": "ld50_zhu",
+      "display_name": "Acute Oral Toxicity LD50 (Zhu)",
+      "category": "Acute Toxicity",
+      "task_type": "regression",
+      "units": "-log10(mol/kg)",
+      "target_transform": "neg_log10_mol_per_kg",
+      "model_name": "XGBRegressor (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 7342,
+      "target_min": -0.343,
+      "target_median": 2.367,
+      "target_max": 10.207,
+      "curation_stats": {
+        "n_input": 7385,
+        "n_valid_before_dedup": 7385,
+        "n_invalid_dropped": 0,
+        "n_excluded_inorganic_organometallic": 0,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 0,
+        "n_duplicate_groups": 37,
+        "n_duplicate_rows_removed": 43,
+        "n_ties_dropped": 0,
+        "n_output": 7342,
+        "task_type": "regression",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "52e758db5d322bc6",
+        "source_datasets": [
+          "TDC ld50_zhu"
+        ],
+        "dataverse_file_ids": [
+          4267146
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 5143,
+          "val": 734,
+          "test": 1465
+        },
+        "frontier": {
+          "train": 5139,
+          "val": 734,
+          "test": 1469
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 174,
+        "total_features": 2222,
+        "topliss_costello_ratio_2d": 42.2,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.5,
+      "metrics": {
+        "scaffold": {
+          "mae": 0.5231,
+          "rmse": 0.6927,
+          "spearman": 0.7408,
+          "r2": 0.5594,
+          "n_test": 1465,
+          "metric_scale": "neg_log10_mol_per_kg"
+        },
+        "frontier": {
+          "mae": 0.7613,
+          "rmse": 1.0442,
+          "spearman": 0.375,
+          "r2": 0.1021,
+          "n_test": 1469,
+          "metric_scale": "neg_log10_mol_per_kg"
+        },
+        "y_scrambling": {
+          "original_score": 0.4935547113418579,
+          "scrambled_scores": [
+            -0.05452561378479004,
+            -0.02149331569671631,
+            0.003916144371032715,
+            -0.020984292030334473,
+            -0.013950467109680176
+          ],
+          "scrambled_mean": -0.021407508850097658,
+          "scrambled_std": 0.018941437293611845,
+          "score_delta": 0.5149622201919556,
+          "n_iter": 5,
+          "task_type": "regression",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_evaluated": 500,
+          "n_test_in_domain": 298,
+          "n_test_out_of_domain": 202,
+          "in_domain_fraction": 0.596,
+          "in_domain_mae": 0.5072,
+          "out_of_domain_mae": 0.6141
+        }
+      },
+      "train_elapsed_s": 47.59,
+      "artifact_path": "models/tab4/toxicity/ld50_zhu.joblib",
+      "artifact_size_bytes": 3228045
+    },
+    "clintox": {
+      "endpoint": "clintox",
+      "display_name": "Clinical Trial Toxicity (ClinTox CT_TOX)",
+      "category": "Clinical Toxicity",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "n_curated": 1365,
+      "positive_count": 63,
+      "negative_count": 1302,
+      "positive_rate": 0.0462,
+      "imbalance_ratio": 20.67,
+      "curation_stats": {
+        "n_input": 1478,
+        "n_valid_before_dedup": 1461,
+        "n_invalid_dropped": 17,
+        "n_excluded_inorganic_organometallic": 15,
+        "n_missing_target_dropped": 0,
+        "n_salts_stripped": 17,
+        "n_duplicate_groups": 50,
+        "n_duplicate_rows_removed": 96,
+        "n_ties_dropped": 40,
+        "n_output": 1365,
+        "task_type": "classification",
+        "dedup_key": "inchikey",
+        "pipeline_backend": "chembl_structure_pipeline",
+        "_cache_sig": "7d6905082f3c7fd1",
+        "source_datasets": [
+          "TDC clintox"
+        ],
+        "dataverse_file_ids": [
+          4259572
+        ]
+      },
+      "split_sizes": {
+        "scaffold": {
+          "train": 964,
+          "val": 136,
+          "test": 265
+        },
+        "frontier": {
+          "train": 955,
+          "val": 136,
+          "test": 274
+        }
+      },
+      "feature_summary": {
+        "morgan_bits": 2048,
+        "rdkit_2d_raw": 216,
+        "rdkit_2d_selected": 163,
+        "total_features": 2211,
+        "topliss_costello_ratio_2d": 8.37,
+        "topliss_costello_ok_2d": true
+      },
+      "threshold": 0.6,
+      "metrics": {
+        "scaffold": {
+          "roc_auc": 0.925,
+          "prc_auc": 0.2982,
+          "mcc": -0.0181,
+          "balanced_accuracy": 0.4961,
+          "f1": 0.0,
+          "sensitivity": 0.0,
+          "specificity": 0.9921,
+          "threshold": 0.6,
+          "n_test": 265,
+          "n_pos_test": 11,
+          "n_neg_test": 254,
+          "positive_rate_test": 0.0415
+        },
+        "frontier": {
+          "roc_auc": 0.499,
+          "prc_auc": 0.0946,
+          "mcc": -0.0263,
+          "balanced_accuracy": 0.4813,
+          "f1": 0.1013,
+          "sensitivity": 0.1667,
+          "specificity": 0.796,
+          "threshold": 0.05,
+          "n_test": 274,
+          "n_pos_test": 24,
+          "n_neg_test": 250,
+          "positive_rate_test": 0.0876
+        },
+        "y_scrambling": {
+          "original_score": 0.8301717967072298,
+          "scrambled_scores": [
+            0.5073371510379385,
+            0.41141732283464566,
+            0.5624552612741589,
+            0.4611667859699356,
+            0.6490694345025053
+          ],
+          "scrambled_mean": 0.5182891911238368,
+          "scrambled_std": 0.0822904932479308,
+          "score_delta": 0.3118826055833931,
+          "n_iter": 5,
+          "task_type": "classification",
+          "passed": true
+        },
+        "ad_validation": {
+          "split": "scaffold",
+          "n_test_evaluated": 265,
+          "n_test_in_domain": 132,
+          "n_test_out_of_domain": 133,
+          "in_domain_fraction": 0.4981,
+          "in_domain_roc_auc": 0.9378,
+          "out_of_domain_roc_auc": 0.9055
+        }
+      },
+      "train_elapsed_s": 21.7,
+      "artifact_path": "models/tab4/toxicity/clintox.joblib",
+      "artifact_size_bytes": 874291
+    },
+    "tox21": {
+      "endpoint": "tox21",
+      "display_name": "Tox21 12-Pathway AOP Panel (7 NR + 5 SR)",
+      "category": "AOP / Nuclear Receptor & Stress Response",
+      "task_type": "classification",
+      "units": "probability",
+      "target_transform": "binary",
+      "model_name": "Tox21 12-Assay XGBClassifier Panel (ECFP4-2048b + RDKit2D)",
+      "model_version": "tab4-v1.0.0",
+      "artifact_path": "models/tab4/toxicity/tox21.joblib",
+      "artifact_size_bytes": 29566374,
+      "curation_stats": {
+        "_cache_sig": "7afa357708a8d7cf",
+        "n_input_raw_compounds": 7831,
+        "n_valid_before_dedup": 7717,
+        "n_invalid_dropped": 114,
+        "n_excluded_inorganic_organometallic": 106,
+        "n_salts_stripped": 168,
+        "pipeline_backend": "chembl_structure_pipeline",
+        "source_datasets": [
+          "TDC tox21"
+        ],
+        "dataverse_file_ids": [
+          4259612
+        ]
+      },
+      "assay_names": [
+        "NR-AR",
+        "NR-AR-LBD",
+        "NR-AhR",
+        "NR-Aromatase",
+        "NR-ER",
+        "NR-ER-LBD",
+        "NR-PPAR-gamma",
+        "SR-ARE",
+        "SR-ATAD5",
+        "SR-HSE",
+        "SR-MMP",
+        "SR-p53"
+      ],
+      "metrics": {
+        "scaffold": {
+          "prc_auc": 0.4433,
+          "mcc": 0.3759,
+          "balanced_accuracy": 0.7479,
+          "roc_auc": 0.824
+        },
+        "frontier": {
+          "prc_auc": 0.3568,
+          "mcc": 0.2981,
+          "balanced_accuracy": 0.6622,
+          "roc_auc": 0.7158
+        }
+      },
+      "assays": {
+        "NR-AR": {
+          "endpoint": "NR-AR",
+          "display_name": "Tox21 NR-AR",
+          "category": "Nuclear Receptor",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 6996,
+          "positive_count": 299,
+          "negative_count": 6697,
+          "positive_rate": 0.0427,
+          "imbalance_ratio": 22.4,
+          "curation_stats": {
+            "n_input_assay_labeled": 7265,
+            "n_valid_before_dedup": 7156,
+            "n_duplicate_groups": 131,
+            "n_duplicate_rows_removed": 160,
+            "n_ties_dropped": 7,
+            "n_output": 6996,
+            "positive_count": 299,
+            "negative_count": 6697,
+            "positive_rate": 0.0427,
+            "imbalance_ratio": 22.4,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 4897,
+              "val": 702,
+              "test": 1397
+            },
+            "frontier": {
+              "train": 4897,
+              "val": 700,
+              "test": 1399
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 173,
+            "total_features": 2221,
+            "topliss_costello_ratio_2d": 40.44,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.6,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.763,
+              "prc_auc": 0.4293,
+              "mcc": 0.4919,
+              "balanced_accuracy": 0.6975,
+              "f1": 0.5,
+              "sensitivity": 0.4079,
+              "specificity": 0.9871,
+              "threshold": 0.6,
+              "n_test": 1397,
+              "n_pos_test": 76,
+              "n_neg_test": 1321,
+              "positive_rate_test": 0.0544
+            },
+            "frontier": {
+              "roc_auc": 0.7118,
+              "prc_auc": 0.3666,
+              "mcc": 0.3491,
+              "balanced_accuracy": 0.6536,
+              "f1": 0.3717,
+              "sensitivity": 0.3281,
+              "specificity": 0.979,
+              "threshold": 0.55,
+              "n_test": 1399,
+              "n_pos_test": 64,
+              "n_neg_test": 1335,
+              "positive_rate_test": 0.0457
+            },
+            "y_scrambling": {
+              "original_score": 0.766763616080322,
+              "scrambled_scores": [
+                0.5209968524642417,
+                0.41905055978325834,
+                0.5614765528507112
+              ],
+              "scrambled_mean": 0.5005079883660705,
+              "scrambled_std": 0.05992292849618044,
+              "score_delta": 0.2662556277142515,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 314,
+              "n_test_out_of_domain": 186,
+              "in_domain_fraction": 0.628,
+              "in_domain_roc_auc": 0.7062,
+              "out_of_domain_roc_auc": 0.8713
+            }
+          },
+          "train_elapsed_s": 18.19
+        },
+        "NR-AR-LBD": {
+          "endpoint": "NR-AR-LBD",
+          "display_name": "Tox21 NR-AR-LBD",
+          "category": "Nuclear Receptor",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 6533,
+          "positive_count": 224,
+          "negative_count": 6309,
+          "positive_rate": 0.0343,
+          "imbalance_ratio": 28.17,
+          "curation_stats": {
+            "n_input_assay_labeled": 6758,
+            "n_valid_before_dedup": 6675,
+            "n_duplicate_groups": 119,
+            "n_duplicate_rows_removed": 142,
+            "n_ties_dropped": 3,
+            "n_output": 6533,
+            "positive_count": 224,
+            "negative_count": 6309,
+            "positive_rate": 0.0343,
+            "imbalance_ratio": 28.17,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 4594,
+              "val": 653,
+              "test": 1286
+            },
+            "frontier": {
+              "train": 4567,
+              "val": 659,
+              "test": 1307
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 173,
+            "total_features": 2221,
+            "topliss_costello_ratio_2d": 37.76,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.2125,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.9362,
+              "prc_auc": 0.7782,
+              "mcc": 0.7188,
+              "balanced_accuracy": 0.9231,
+              "f1": 0.729,
+              "sensitivity": 0.8864,
+              "specificity": 0.9599,
+              "threshold": 0.2125,
+              "n_test": 1286,
+              "n_pos_test": 88,
+              "n_neg_test": 1198,
+              "positive_rate_test": 0.0684
+            },
+            "frontier": {
+              "roc_auc": 0.7531,
+              "prc_auc": 0.4713,
+              "mcc": 0.5281,
+              "balanced_accuracy": 0.7567,
+              "f1": 0.5576,
+              "sensitivity": 0.5412,
+              "specificity": 0.9722,
+              "threshold": 0.5625,
+              "n_test": 1307,
+              "n_pos_test": 85,
+              "n_neg_test": 1222,
+              "positive_rate_test": 0.065
+            },
+            "y_scrambling": {
+              "original_score": 0.9308127181666415,
+              "scrambled_scores": [
+                0.44732698436788587,
+                0.6441227803915618,
+                0.5889455911367432
+              ],
+              "scrambled_mean": 0.5601317852987303,
+              "scrambled_std": 0.08288475086247205,
+              "score_delta": 0.37068093286791115,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 319,
+              "n_test_out_of_domain": 181,
+              "in_domain_fraction": 0.638,
+              "in_domain_roc_auc": 0.9946,
+              "out_of_domain_roc_auc": 0.9529
+            }
+          },
+          "train_elapsed_s": 17.27
+        },
+        "NR-AhR": {
+          "endpoint": "NR-AhR",
+          "display_name": "Tox21 NR-AhR",
+          "category": "Nuclear Receptor",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 6325,
+          "positive_count": 749,
+          "negative_count": 5576,
+          "positive_rate": 0.1184,
+          "imbalance_ratio": 7.44,
+          "curation_stats": {
+            "n_input_assay_labeled": 6549,
+            "n_valid_before_dedup": 6466,
+            "n_duplicate_groups": 114,
+            "n_duplicate_rows_removed": 141,
+            "n_ties_dropped": 8,
+            "n_output": 6325,
+            "positive_count": 749,
+            "negative_count": 5576,
+            "positive_rate": 0.1184,
+            "imbalance_ratio": 7.44,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 4434,
+              "val": 679,
+              "test": 1212
+            },
+            "frontier": {
+              "train": 4407,
+              "val": 635,
+              "test": 1283
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 174,
+            "total_features": 2222,
+            "topliss_costello_ratio_2d": 36.35,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.1125,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.9152,
+              "prc_auc": 0.5441,
+              "mcc": 0.3889,
+              "balanced_accuracy": 0.818,
+              "f1": 0.3886,
+              "sensitivity": 0.9667,
+              "specificity": 0.6694,
+              "threshold": 0.1125,
+              "n_test": 1212,
+              "n_pos_test": 120,
+              "n_neg_test": 1092,
+              "positive_rate_test": 0.099
+            },
+            "frontier": {
+              "roc_auc": 0.863,
+              "prc_auc": 0.5675,
+              "mcc": 0.4486,
+              "balanced_accuracy": 0.7622,
+              "f1": 0.5478,
+              "sensitivity": 0.693,
+              "specificity": 0.8315,
+              "threshold": 0.425,
+              "n_test": 1283,
+              "n_pos_test": 215,
+              "n_neg_test": 1068,
+              "positive_rate_test": 0.1676
+            },
+            "y_scrambling": {
+              "original_score": 0.9089056776556776,
+              "scrambled_scores": [
+                0.5171398046398046,
+                0.4610958485958486,
+                0.45188492063492064
+              ],
+              "scrambled_mean": 0.4767068579568579,
+              "scrambled_std": 0.028836639674493455,
+              "score_delta": 0.43219881969881974,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 305,
+              "n_test_out_of_domain": 195,
+              "in_domain_fraction": 0.61,
+              "in_domain_roc_auc": 0.9616,
+              "out_of_domain_roc_auc": 0.8498
+            }
+          },
+          "train_elapsed_s": 17.11
+        },
+        "NR-Aromatase": {
+          "endpoint": "NR-Aromatase",
+          "display_name": "Tox21 NR-Aromatase",
+          "category": "Nuclear Receptor",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 5622,
+          "positive_count": 286,
+          "negative_count": 5336,
+          "positive_rate": 0.0509,
+          "imbalance_ratio": 18.66,
+          "curation_stats": {
+            "n_input_assay_labeled": 5821,
+            "n_valid_before_dedup": 5753,
+            "n_duplicate_groups": 110,
+            "n_duplicate_rows_removed": 131,
+            "n_ties_dropped": 1,
+            "n_output": 5622,
+            "positive_count": 286,
+            "negative_count": 5336,
+            "positive_rate": 0.0509,
+            "imbalance_ratio": 18.66,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 3952,
+              "val": 603,
+              "test": 1067
+            },
+            "frontier": {
+              "train": 3918,
+              "val": 579,
+              "test": 1125
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 175,
+            "total_features": 2223,
+            "topliss_costello_ratio_2d": 32.13,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.1375,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.8082,
+              "prc_auc": 0.3841,
+              "mcc": 0.2534,
+              "balanced_accuracy": 0.7415,
+              "f1": 0.2574,
+              "sensitivity": 0.8243,
+              "specificity": 0.6586,
+              "threshold": 0.1375,
+              "n_test": 1067,
+              "n_pos_test": 74,
+              "n_neg_test": 993,
+              "positive_rate_test": 0.0694
+            },
+            "frontier": {
+              "roc_auc": 0.7245,
+              "prc_auc": 0.3291,
+              "mcc": 0.2338,
+              "balanced_accuracy": 0.6433,
+              "f1": 0.3221,
+              "sensitivity": 0.4211,
+              "specificity": 0.8655,
+              "threshold": 0.3875,
+              "n_test": 1125,
+              "n_pos_test": 114,
+              "n_neg_test": 1011,
+              "positive_rate_test": 0.1013
+            },
+            "y_scrambling": {
+              "original_score": 0.7806401567730873,
+              "scrambled_scores": [
+                0.42398818758335377,
+                0.46703274271250095,
+                0.4080182901935168
+              ],
+              "scrambled_mean": 0.4330130734964572,
+              "scrambled_std": 0.02492338695331833,
+              "score_delta": 0.3476270832766301,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 319,
+              "n_test_out_of_domain": 181,
+              "in_domain_fraction": 0.638,
+              "in_domain_roc_auc": 0.8989,
+              "out_of_domain_roc_auc": 0.6814
+            }
+          },
+          "train_elapsed_s": 15.45
+        },
+        "NR-ER": {
+          "endpoint": "NR-ER",
+          "display_name": "Tox21 NR-ER",
+          "category": "Nuclear Receptor",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 5988,
+          "positive_count": 763,
+          "negative_count": 5225,
+          "positive_rate": 0.1274,
+          "imbalance_ratio": 6.85,
+          "curation_stats": {
+            "n_input_assay_labeled": 6193,
+            "n_valid_before_dedup": 6120,
+            "n_duplicate_groups": 104,
+            "n_duplicate_rows_removed": 132,
+            "n_ties_dropped": 13,
+            "n_output": 5988,
+            "positive_count": 763,
+            "negative_count": 5225,
+            "positive_rate": 0.1274,
+            "imbalance_ratio": 6.85,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 4200,
+              "val": 600,
+              "test": 1188
+            },
+            "frontier": {
+              "train": 4148,
+              "val": 640,
+              "test": 1200
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 174,
+            "total_features": 2222,
+            "topliss_costello_ratio_2d": 34.41,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.43,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.6995,
+              "prc_auc": 0.4078,
+              "mcc": 0.2334,
+              "balanced_accuracy": 0.6432,
+              "f1": 0.3263,
+              "sensitivity": 0.4286,
+              "specificity": 0.8578,
+              "threshold": 0.43,
+              "n_test": 1188,
+              "n_pos_test": 126,
+              "n_neg_test": 1062,
+              "positive_rate_test": 0.1061
+            },
+            "frontier": {
+              "roc_auc": 0.6878,
+              "prc_auc": 0.3904,
+              "mcc": 0.268,
+              "balanced_accuracy": 0.6212,
+              "f1": 0.3647,
+              "sensitivity": 0.3261,
+              "specificity": 0.9163,
+              "threshold": 0.6,
+              "n_test": 1200,
+              "n_pos_test": 184,
+              "n_neg_test": 1016,
+              "positive_rate_test": 0.1533
+            },
+            "y_scrambling": {
+              "original_score": 0.7032142109825726,
+              "scrambled_scores": [
+                0.4926165067408005,
+                0.5341075538815652,
+                0.4834880279795534
+              ],
+              "scrambled_mean": 0.503404029533973,
+              "scrambled_std": 0.022028195366333304,
+              "score_delta": 0.19981018144859963,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 310,
+              "n_test_out_of_domain": 190,
+              "in_domain_fraction": 0.62,
+              "in_domain_roc_auc": 0.6642,
+              "out_of_domain_roc_auc": 0.6807
+            }
+          },
+          "train_elapsed_s": 16.39
+        },
+        "NR-ER-LBD": {
+          "endpoint": "NR-ER-LBD",
+          "display_name": "Tox21 NR-ER-LBD",
+          "category": "Nuclear Receptor",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 6718,
+          "positive_count": 325,
+          "negative_count": 6393,
+          "positive_rate": 0.0484,
+          "imbalance_ratio": 19.67,
+          "curation_stats": {
+            "n_input_assay_labeled": 6955,
+            "n_valid_before_dedup": 6856,
+            "n_duplicate_groups": 119,
+            "n_duplicate_rows_removed": 138,
+            "n_ties_dropped": 0,
+            "n_output": 6718,
+            "positive_count": 325,
+            "negative_count": 6393,
+            "positive_rate": 0.0484,
+            "imbalance_ratio": 19.67,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 4892,
+              "val": 672,
+              "test": 1154
+            },
+            "frontier": {
+              "train": 4697,
+              "val": 677,
+              "test": 1344
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 174,
+            "total_features": 2222,
+            "topliss_costello_ratio_2d": 38.61,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.6,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.7771,
+              "prc_auc": 0.4279,
+              "mcc": 0.4502,
+              "balanced_accuracy": 0.6733,
+              "f1": 0.4554,
+              "sensitivity": 0.3594,
+              "specificity": 0.9872,
+              "threshold": 0.6,
+              "n_test": 1154,
+              "n_pos_test": 64,
+              "n_neg_test": 1090,
+              "positive_rate_test": 0.0555
+            },
+            "frontier": {
+              "roc_auc": 0.6092,
+              "prc_auc": 0.2656,
+              "mcc": 0.2728,
+              "balanced_accuracy": 0.6104,
+              "f1": 0.2957,
+              "sensitivity": 0.2429,
+              "specificity": 0.978,
+              "threshold": 0.4875,
+              "n_test": 1344,
+              "n_pos_test": 70,
+              "n_neg_test": 1274,
+              "positive_rate_test": 0.0521
+            },
+            "y_scrambling": {
+              "original_score": 0.7796014908256881,
+              "scrambled_scores": [
+                0.3700974770642202,
+                0.5211797591743119,
+                0.5035622133027523
+              ],
+              "scrambled_mean": 0.46494648318042814,
+              "scrambled_std": 0.06745292161479968,
+              "score_delta": 0.31465500764525994,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 311,
+              "n_test_out_of_domain": 189,
+              "in_domain_fraction": 0.622,
+              "in_domain_roc_auc": 0.7832,
+              "out_of_domain_roc_auc": 0.5141
+            }
+          },
+          "train_elapsed_s": 20.6
+        },
+        "NR-PPAR-gamma": {
+          "endpoint": "NR-PPAR-gamma",
+          "display_name": "Tox21 NR-PPAR-gamma",
+          "category": "Nuclear Receptor",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 6236,
+          "positive_count": 163,
+          "negative_count": 6073,
+          "positive_rate": 0.0261,
+          "imbalance_ratio": 37.26,
+          "curation_stats": {
+            "n_input_assay_labeled": 6450,
+            "n_valid_before_dedup": 6366,
+            "n_duplicate_groups": 111,
+            "n_duplicate_rows_removed": 130,
+            "n_ties_dropped": 1,
+            "n_output": 6236,
+            "positive_count": 163,
+            "negative_count": 6073,
+            "positive_rate": 0.0261,
+            "imbalance_ratio": 37.26,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 4365,
+              "val": 645,
+              "test": 1226
+            },
+            "frontier": {
+              "train": 4362,
+              "val": 624,
+              "test": 1250
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 174,
+            "total_features": 2222,
+            "topliss_costello_ratio_2d": 35.84,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.1875,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.8059,
+              "prc_auc": 0.2707,
+              "mcc": 0.2286,
+              "balanced_accuracy": 0.6872,
+              "f1": 0.24,
+              "sensitivity": 0.4667,
+              "specificity": 0.9077,
+              "threshold": 0.1875,
+              "n_test": 1226,
+              "n_pos_test": 45,
+              "n_neg_test": 1181,
+              "positive_rate_test": 0.0367
+            },
+            "frontier": {
+              "roc_auc": 0.6745,
+              "prc_auc": 0.1956,
+              "mcc": 0.1619,
+              "balanced_accuracy": 0.5829,
+              "f1": 0.2017,
+              "sensitivity": 0.2069,
+              "specificity": 0.9589,
+              "threshold": 0.25,
+              "n_test": 1250,
+              "n_pos_test": 58,
+              "n_neg_test": 1192,
+              "positive_rate_test": 0.0464
+            },
+            "y_scrambling": {
+              "original_score": 0.8063035092670994,
+              "scrambled_scores": [
+                0.489547464483959,
+                0.3827265029635902,
+                0.5035280835450183
+              ],
+              "scrambled_mean": 0.4586006836641892,
+              "scrambled_std": 0.05395388710169068,
+              "score_delta": 0.34770282560291016,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 301,
+              "n_test_out_of_domain": 199,
+              "in_domain_fraction": 0.602,
+              "in_domain_roc_auc": 0.8464,
+              "out_of_domain_roc_auc": 0.7211
+            }
+          },
+          "train_elapsed_s": 19.27
+        },
+        "SR-ARE": {
+          "endpoint": "SR-ARE",
+          "display_name": "Tox21 SR-ARE",
+          "category": "Stress Response",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 5644,
+          "positive_count": 884,
+          "negative_count": 4760,
+          "positive_rate": 0.1566,
+          "imbalance_ratio": 5.38,
+          "curation_stats": {
+            "n_input_assay_labeled": 5832,
+            "n_valid_before_dedup": 5760,
+            "n_duplicate_groups": 92,
+            "n_duplicate_rows_removed": 116,
+            "n_ties_dropped": 8,
+            "n_output": 5644,
+            "positive_count": 884,
+            "negative_count": 4760,
+            "positive_rate": 0.1566,
+            "imbalance_ratio": 5.38,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 3951,
+              "val": 565,
+              "test": 1128
+            },
+            "frontier": {
+              "train": 3950,
+              "val": 564,
+              "test": 1130
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 174,
+            "total_features": 2222,
+            "topliss_costello_ratio_2d": 32.44,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.55,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.7908,
+              "prc_auc": 0.5284,
+              "mcc": 0.3834,
+              "balanced_accuracy": 0.7134,
+              "f1": 0.5155,
+              "sensitivity": 0.6073,
+              "specificity": 0.8196,
+              "threshold": 0.55,
+              "n_test": 1128,
+              "n_pos_test": 219,
+              "n_neg_test": 909,
+              "positive_rate_test": 0.1941
+            },
+            "frontier": {
+              "roc_auc": 0.7028,
+              "prc_auc": 0.4601,
+              "mcc": 0.2871,
+              "balanced_accuracy": 0.6627,
+              "f1": 0.5102,
+              "sensitivity": 0.7148,
+              "specificity": 0.6106,
+              "threshold": 0.39,
+              "n_test": 1130,
+              "n_pos_test": 298,
+              "n_neg_test": 832,
+              "positive_rate_test": 0.2637
+            },
+            "y_scrambling": {
+              "original_score": 0.7956985196236518,
+              "scrambled_scores": [
+                0.4352190926855242,
+                0.5329631136629644,
+                0.4684635130179684
+              ],
+              "scrambled_mean": 0.4788819064554857,
+              "scrambled_std": 0.040578159976139436,
+              "score_delta": 0.3168166131681661,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 269,
+              "n_test_out_of_domain": 231,
+              "in_domain_fraction": 0.538,
+              "in_domain_roc_auc": 0.8057,
+              "out_of_domain_roc_auc": 0.7417
+            }
+          },
+          "train_elapsed_s": 17.55
+        },
+        "SR-ATAD5": {
+          "endpoint": "SR-ATAD5",
+          "display_name": "Tox21 SR-ATAD5",
+          "category": "Stress Response",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 6836,
+          "positive_count": 248,
+          "negative_count": 6588,
+          "positive_rate": 0.0363,
+          "imbalance_ratio": 26.56,
+          "curation_stats": {
+            "n_input_assay_labeled": 7072,
+            "n_valid_before_dedup": 6982,
+            "n_duplicate_groups": 126,
+            "n_duplicate_rows_removed": 146,
+            "n_ties_dropped": 0,
+            "n_output": 6836,
+            "positive_count": 248,
+            "negative_count": 6588,
+            "positive_rate": 0.0363,
+            "imbalance_ratio": 26.56,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 4924,
+              "val": 729,
+              "test": 1183
+            },
+            "frontier": {
+              "train": 4781,
+              "val": 688,
+              "test": 1367
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 174,
+            "total_features": 2222,
+            "topliss_costello_ratio_2d": 39.29,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.1375,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.8293,
+              "prc_auc": 0.2875,
+              "mcc": 0.2517,
+              "balanced_accuracy": 0.7478,
+              "f1": 0.2362,
+              "sensitivity": 0.6522,
+              "specificity": 0.8434,
+              "threshold": 0.1375,
+              "n_test": 1183,
+              "n_pos_test": 46,
+              "n_neg_test": 1137,
+              "positive_rate_test": 0.0389
+            },
+            "frontier": {
+              "roc_auc": 0.6716,
+              "prc_auc": 0.1602,
+              "mcc": 0.1967,
+              "balanced_accuracy": 0.6182,
+              "f1": 0.2474,
+              "sensitivity": 0.3077,
+              "specificity": 0.9286,
+              "threshold": 0.1875,
+              "n_test": 1367,
+              "n_pos_test": 78,
+              "n_neg_test": 1289,
+              "positive_rate_test": 0.0571
+            },
+            "y_scrambling": {
+              "original_score": 0.8269569041336852,
+              "scrambled_scores": [
+                0.42817674276318307,
+                0.4439122786891515,
+                0.41517532790333067
+              ],
+              "scrambled_mean": 0.42908811645188843,
+              "scrambled_std": 0.011749497481935713,
+              "score_delta": 0.39786878768179673,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 293,
+              "n_test_out_of_domain": 207,
+              "in_domain_fraction": 0.586,
+              "in_domain_roc_auc": 0.9339,
+              "out_of_domain_roc_auc": 0.712
+            }
+          },
+          "train_elapsed_s": 20.8
+        },
+        "SR-HSE": {
+          "endpoint": "SR-HSE",
+          "display_name": "Tox21 SR-HSE",
+          "category": "Stress Response",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 6252,
+          "positive_count": 333,
+          "negative_count": 5919,
+          "positive_rate": 0.0533,
+          "imbalance_ratio": 17.77,
+          "curation_stats": {
+            "n_input_assay_labeled": 6467,
+            "n_valid_before_dedup": 6374,
+            "n_duplicate_groups": 102,
+            "n_duplicate_rows_removed": 122,
+            "n_ties_dropped": 2,
+            "n_output": 6252,
+            "positive_count": 333,
+            "negative_count": 5919,
+            "positive_rate": 0.0533,
+            "imbalance_ratio": 17.77,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 4402,
+              "val": 625,
+              "test": 1225
+            },
+            "frontier": {
+              "train": 4370,
+              "val": 627,
+              "test": 1255
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 174,
+            "total_features": 2222,
+            "topliss_costello_ratio_2d": 35.93,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.25,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.7899,
+              "prc_auc": 0.282,
+              "mcc": 0.2291,
+              "balanced_accuracy": 0.7217,
+              "f1": 0.237,
+              "sensitivity": 0.7042,
+              "specificity": 0.7392,
+              "threshold": 0.25,
+              "n_test": 1225,
+              "n_pos_test": 71,
+              "n_neg_test": 1154,
+              "positive_rate_test": 0.058
+            },
+            "frontier": {
+              "roc_auc": 0.7084,
+              "prc_auc": 0.1948,
+              "mcc": 0.1835,
+              "balanced_accuracy": 0.6458,
+              "f1": 0.2536,
+              "sensitivity": 0.5196,
+              "specificity": 0.7719,
+              "threshold": 0.2625,
+              "n_test": 1255,
+              "n_pos_test": 102,
+              "n_neg_test": 1153,
+              "positive_rate_test": 0.0813
+            },
+            "y_scrambling": {
+              "original_score": 0.7874020553128127,
+              "scrambled_scores": [
+                0.5907254619571851,
+                0.44315546659506433,
+                0.4243903629750775
+              ],
+              "scrambled_mean": 0.486090430509109,
+              "scrambled_std": 0.0743836883242203,
+              "score_delta": 0.3013116248037037,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 361,
+              "n_test_out_of_domain": 139,
+              "in_domain_fraction": 0.722,
+              "in_domain_roc_auc": 0.8643,
+              "out_of_domain_roc_auc": 0.8513
+            }
+          },
+          "train_elapsed_s": 18.9
+        },
+        "SR-MMP": {
+          "endpoint": "SR-MMP",
+          "display_name": "Tox21 SR-MMP",
+          "category": "Stress Response",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 5605,
+          "positive_count": 883,
+          "negative_count": 4722,
+          "positive_rate": 0.1575,
+          "imbalance_ratio": 5.35,
+          "curation_stats": {
+            "n_input_assay_labeled": 5810,
+            "n_valid_before_dedup": 5729,
+            "n_duplicate_groups": 104,
+            "n_duplicate_rows_removed": 124,
+            "n_ties_dropped": 4,
+            "n_output": 5605,
+            "positive_count": 883,
+            "negative_count": 4722,
+            "positive_rate": 0.1575,
+            "imbalance_ratio": 5.35,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 3958,
+              "val": 562,
+              "test": 1085
+            },
+            "frontier": {
+              "train": 3919,
+              "val": 564,
+              "test": 1122
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 173,
+            "total_features": 2221,
+            "topliss_costello_ratio_2d": 32.4,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.51,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.9172,
+              "prc_auc": 0.6662,
+              "mcc": 0.5621,
+              "balanced_accuracy": 0.8295,
+              "f1": 0.6135,
+              "sensitivity": 0.7576,
+              "specificity": 0.9014,
+              "threshold": 0.51,
+              "n_test": 1085,
+              "n_pos_test": 132,
+              "n_neg_test": 953,
+              "positive_rate_test": 0.1217
+            },
+            "frontier": {
+              "roc_auc": 0.8418,
+              "prc_auc": 0.6421,
+              "mcc": 0.4831,
+              "balanced_accuracy": 0.7736,
+              "f1": 0.617,
+              "sensitivity": 0.7873,
+              "specificity": 0.76,
+              "threshold": 0.39,
+              "n_test": 1122,
+              "n_pos_test": 268,
+              "n_neg_test": 854,
+              "positive_rate_test": 0.2389
+            },
+            "y_scrambling": {
+              "original_score": 0.9127237750007948,
+              "scrambled_scores": [
+                0.5318293109478839,
+                0.5551766351871283,
+                0.421980826099399
+              ],
+              "scrambled_mean": 0.5029955907448037,
+              "scrambled_std": 0.0580736225561763,
+              "score_delta": 0.4097281842559911,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 287,
+              "n_test_out_of_domain": 213,
+              "in_domain_fraction": 0.574,
+              "in_domain_roc_auc": 0.9262,
+              "out_of_domain_roc_auc": 0.9297
+            }
+          },
+          "train_elapsed_s": 17.8
+        },
+        "SR-p53": {
+          "endpoint": "SR-p53",
+          "display_name": "Tox21 SR-p53",
+          "category": "Stress Response",
+          "task_type": "classification",
+          "units": "probability",
+          "target_transform": "binary",
+          "model_name": "XGBClassifier (ECFP4-2048b + RDKit2D)",
+          "model_version": "tab4-v1.0.0",
+          "n_curated": 6552,
+          "positive_count": 399,
+          "negative_count": 6153,
+          "positive_rate": 0.0609,
+          "imbalance_ratio": 15.42,
+          "curation_stats": {
+            "n_input_assay_labeled": 6774,
+            "n_valid_before_dedup": 6686,
+            "n_duplicate_groups": 117,
+            "n_duplicate_rows_removed": 134,
+            "n_ties_dropped": 2,
+            "n_output": 6552,
+            "positive_count": 399,
+            "negative_count": 6153,
+            "positive_rate": 0.0609,
+            "imbalance_ratio": 15.42,
+            "dedup_key": "inchikey",
+            "pipeline_backend": "chembl_structure_pipeline"
+          },
+          "split_sizes": {
+            "scaffold": {
+              "train": 4915,
+              "val": 655,
+              "test": 982
+            },
+            "frontier": {
+              "train": 4586,
+              "val": 655,
+              "test": 1311
+            }
+          },
+          "feature_summary": {
+            "morgan_bits": 2048,
+            "rdkit_2d_raw": 216,
+            "rdkit_2d_selected": 174,
+            "total_features": 2222,
+            "topliss_costello_ratio_2d": 37.66,
+            "topliss_costello_ok_2d": true
+          },
+          "threshold": 0.25,
+          "metrics": {
+            "scaffold": {
+              "roc_auc": 0.8557,
+              "prc_auc": 0.3139,
+              "mcc": 0.3189,
+              "balanced_accuracy": 0.7788,
+              "f1": 0.3228,
+              "sensitivity": 0.8,
+              "specificity": 0.7577,
+              "threshold": 0.25,
+              "n_test": 982,
+              "n_pos_test": 70,
+              "n_neg_test": 912,
+              "positive_rate_test": 0.0713
+            },
+            "frontier": {
+              "roc_auc": 0.6412,
+              "prc_auc": 0.2382,
+              "mcc": 0.1646,
+              "balanced_accuracy": 0.6162,
+              "f1": 0.2958,
+              "sensitivity": 0.5301,
+              "specificity": 0.7022,
+              "threshold": 0.3,
+              "n_test": 1311,
+              "n_pos_test": 166,
+              "n_neg_test": 1145,
+              "positive_rate_test": 0.1266
+            },
+            "y_scrambling": {
+              "original_score": 0.837922932330827,
+              "scrambled_scores": [
+                0.4441416040100251,
+                0.43989661654135337,
+                0.42301065162907264
+              ],
+              "scrambled_mean": 0.4356829573934837,
+              "scrambled_std": 0.009126718274470823,
+              "score_delta": 0.4022399749373433,
+              "n_iter": 3,
+              "task_type": "classification",
+              "passed": true
+            },
+            "ad_validation": {
+              "split": "scaffold",
+              "n_test_evaluated": 500,
+              "n_test_in_domain": 291,
+              "n_test_out_of_domain": 209,
+              "in_domain_fraction": 0.582,
+              "in_domain_roc_auc": 0.9026,
+              "out_of_domain_roc_auc": 0.8015
+            }
+          },
+          "train_elapsed_s": 21.51
+        }
+      },
+      "train_elapsed_s": 259.7
+    }
+  },
+  "offtarget": {
+    "safety44": {
+      "artifact_path": "models/tab4/offtarget/safety44_reference.joblib",
+      "artifact_size_bytes": 8837704,
+      "n_targets_total": 44,
+      "n_targets_populated": 44,
+      "total_target_ligand_pairs": 37425,
+      "unique_curated_ligands": 30802,
+      "min_actives_per_target": 32,
+      "median_actives_per_target": 1000,
+      "max_actives_per_target": 1000,
+      "n_invalid_or_mw_gt1000_dropped": 607,
+      "curation_filters": {
+        "pchembl_min": 5.0,
+        "grey_zone_excluded": "10-20 uM excluded (strict <= 10 uM active cutoff)",
+        "confidence_score_min": 7,
+        "potential_duplicate": 0,
+        "mw_max": 1000.0,
+        "dedup_key": "post-desalt Standard InChIKey",
+        "max_actives_cap": 1000
+      },
+      "evd_params": {
+        "atom_pair": {
+          "t_s": 0.45,
+          "mu": 0.0028052927197944953,
+          "phi": 0.021104189115334102,
+          "eta": 0.7135739943337516,
+          "chi2": 3093.9532085561505
+        },
+        "topological_torsion": {
+          "t_s": 0.31,
+          "mu": 0.0030486626707659044,
+          "phi": 0.016195673152349575,
+          "eta": 0.7297295492507492,
+          "chi2": 2207.0325311942947
+        },
+        "morgan2": {
+          "t_s": 0.25,
+          "mu": 0.0026992410112340287,
+          "phi": 0.016154545065499057,
+          "eta": 0.6928964294861559,
+          "chi2": 1620.5552584670224
+        }
+      },
+      "targets": {
+        "ADORA2A": {
+          "chembl_target_id": "CHEMBL251",
+          "uniprot_id": "P29274",
+          "n_curated_dedup": 1787,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.55,
+          "assay_scope": "B",
+          "chembl_total_count": 6597,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 261,
+          "confidence_ge7_count": 2000
+        },
+        "ADRA1A": {
+          "chembl_target_id": "CHEMBL229",
+          "uniprot_id": "P35348",
+          "n_curated_dedup": 1656,
+          "n_stored_actives": 1000,
+          "median_pchembl": 8.3,
+          "assay_scope": "B",
+          "chembl_total_count": 1997,
+          "raw_fetched": 1997,
+          "unique_assays_checked": 254,
+          "confidence_ge7_count": 1997
+        },
+        "ADRA2A": {
+          "chembl_target_id": "CHEMBL1867",
+          "uniprot_id": "P08913",
+          "n_curated_dedup": 1062,
+          "n_stored_actives": 1000,
+          "median_pchembl": 6.62,
+          "assay_scope": "B",
+          "chembl_total_count": 1409,
+          "raw_fetched": 1409,
+          "unique_assays_checked": 178,
+          "confidence_ge7_count": 1394
+        },
+        "ADRB1": {
+          "chembl_target_id": "CHEMBL213",
+          "uniprot_id": "P08588",
+          "n_curated_dedup": 815,
+          "n_stored_actives": 815,
+          "median_pchembl": 6.25,
+          "assay_scope": "B",
+          "chembl_total_count": 931,
+          "raw_fetched": 931,
+          "unique_assays_checked": 131,
+          "confidence_ge7_count": 931
+        },
+        "ADRB2": {
+          "chembl_target_id": "CHEMBL210",
+          "uniprot_id": "P07550",
+          "n_curated_dedup": 1102,
+          "n_stored_actives": 1000,
+          "median_pchembl": 6.96,
+          "assay_scope": "B",
+          "chembl_total_count": 1419,
+          "raw_fetched": 1419,
+          "unique_assays_checked": 162,
+          "confidence_ge7_count": 1419
+        },
+        "CNR1": {
+          "chembl_target_id": "CHEMBL218",
+          "uniprot_id": "P21554",
+          "n_curated_dedup": 1621,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.6,
+          "assay_scope": "B",
+          "chembl_total_count": 5234,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 159,
+          "confidence_ge7_count": 2000
+        },
+        "CNR2": {
+          "chembl_target_id": "CHEMBL253",
+          "uniprot_id": "P34972",
+          "n_curated_dedup": 1746,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.755,
+          "assay_scope": "B",
+          "chembl_total_count": 6492,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 136,
+          "confidence_ge7_count": 2000
+        },
+        "CCKAR": {
+          "chembl_target_id": "CHEMBL1901",
+          "uniprot_id": "P32238",
+          "n_curated_dedup": 356,
+          "n_stored_actives": 356,
+          "median_pchembl": 7.1,
+          "assay_scope": "B",
+          "chembl_total_count": 565,
+          "raw_fetched": 565,
+          "unique_assays_checked": 100,
+          "confidence_ge7_count": 565
+        },
+        "DRD1": {
+          "chembl_target_id": "CHEMBL2056",
+          "uniprot_id": "P21728",
+          "n_curated_dedup": 1419,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.09,
+          "assay_scope": "B",
+          "chembl_total_count": 1908,
+          "raw_fetched": 1908,
+          "unique_assays_checked": 224,
+          "confidence_ge7_count": 1887
+        },
+        "DRD2": {
+          "chembl_target_id": "CHEMBL217",
+          "uniprot_id": "P14416",
+          "n_curated_dedup": 1608,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.17,
+          "assay_scope": "B",
+          "chembl_total_count": 11046,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 263,
+          "confidence_ge7_count": 1999
+        },
+        "EDNRA": {
+          "chembl_target_id": "CHEMBL252",
+          "uniprot_id": "P25101",
+          "n_curated_dedup": 1223,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.85,
+          "assay_scope": "B",
+          "chembl_total_count": 1402,
+          "raw_fetched": 1402,
+          "unique_assays_checked": 136,
+          "confidence_ge7_count": 1400
+        },
+        "HRH1": {
+          "chembl_target_id": "CHEMBL231",
+          "uniprot_id": "P35367",
+          "n_curated_dedup": 1359,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.3,
+          "assay_scope": "B",
+          "chembl_total_count": 1793,
+          "raw_fetched": 1793,
+          "unique_assays_checked": 225,
+          "confidence_ge7_count": 1792
+        },
+        "HRH2": {
+          "chembl_target_id": "CHEMBL1941",
+          "uniprot_id": "P25021",
+          "n_curated_dedup": 471,
+          "n_stored_actives": 471,
+          "median_pchembl": 5.99,
+          "assay_scope": "B",
+          "chembl_total_count": 642,
+          "raw_fetched": 642,
+          "unique_assays_checked": 95,
+          "confidence_ge7_count": 642
+        },
+        "OPRD1": {
+          "chembl_target_id": "CHEMBL236",
+          "uniprot_id": "P41143",
+          "n_curated_dedup": 1583,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.92,
+          "assay_scope": "B",
+          "chembl_total_count": 4857,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 246,
+          "confidence_ge7_count": 2000
+        },
+        "OPRK1": {
+          "chembl_target_id": "CHEMBL237",
+          "uniprot_id": "P41145",
+          "n_curated_dedup": 1814,
+          "n_stored_actives": 1000,
+          "median_pchembl": 8.015,
+          "assay_scope": "B",
+          "chembl_total_count": 6134,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 212,
+          "confidence_ge7_count": 2000
+        },
+        "OPRM1": {
+          "chembl_target_id": "CHEMBL233",
+          "uniprot_id": "P35372",
+          "n_curated_dedup": 1798,
+          "n_stored_actives": 1000,
+          "median_pchembl": 8.015,
+          "assay_scope": "B",
+          "chembl_total_count": 7620,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 197,
+          "confidence_ge7_count": 2000
+        },
+        "CHRM1": {
+          "chembl_target_id": "CHEMBL216",
+          "uniprot_id": "P11229",
+          "n_curated_dedup": 1567,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.43,
+          "assay_scope": "B",
+          "chembl_total_count": 2210,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 270,
+          "confidence_ge7_count": 1998
+        },
+        "CHRM2": {
+          "chembl_target_id": "CHEMBL211",
+          "uniprot_id": "P08172",
+          "n_curated_dedup": 1535,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.705,
+          "assay_scope": "B",
+          "chembl_total_count": 2443,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 249,
+          "confidence_ge7_count": 2000
+        },
+        "CHRM3": {
+          "chembl_target_id": "CHEMBL245",
+          "uniprot_id": "P20309",
+          "n_curated_dedup": 1697,
+          "n_stored_actives": 1000,
+          "median_pchembl": 8.8,
+          "assay_scope": "B",
+          "chembl_total_count": 2607,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 195,
+          "confidence_ge7_count": 1998
+        },
+        "HTR1A": {
+          "chembl_target_id": "CHEMBL214",
+          "uniprot_id": "P08908",
+          "n_curated_dedup": 1777,
+          "n_stored_actives": 1000,
+          "median_pchembl": 8.105,
+          "assay_scope": "B",
+          "chembl_total_count": 6305,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 253,
+          "confidence_ge7_count": 1993
+        },
+        "HTR1B": {
+          "chembl_target_id": "CHEMBL1898",
+          "uniprot_id": "P28222",
+          "n_curated_dedup": 1002,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.0,
+          "assay_scope": "B",
+          "chembl_total_count": 1114,
+          "raw_fetched": 1114,
+          "unique_assays_checked": 163,
+          "confidence_ge7_count": 1114
+        },
+        "HTR2A": {
+          "chembl_target_id": "CHEMBL224",
+          "uniprot_id": "P28223",
+          "n_curated_dedup": 1801,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.975,
+          "assay_scope": "B",
+          "chembl_total_count": 6908,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 221,
+          "confidence_ge7_count": 2000
+        },
+        "HTR2B": {
+          "chembl_target_id": "CHEMBL1833",
+          "uniprot_id": "P41595",
+          "n_curated_dedup": 1585,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.2,
+          "assay_scope": "B",
+          "chembl_total_count": 2106,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 309,
+          "confidence_ge7_count": 2000
+        },
+        "AVPR1A": {
+          "chembl_target_id": "CHEMBL1889",
+          "uniprot_id": "P37288",
+          "n_curated_dedup": 1179,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.9,
+          "assay_scope": "B",
+          "chembl_total_count": 1469,
+          "raw_fetched": 1469,
+          "unique_assays_checked": 122,
+          "confidence_ge7_count": 1468
+        },
+        "KCNH2": {
+          "chembl_target_id": "CHEMBL240",
+          "uniprot_id": "Q12809",
+          "n_curated_dedup": 1778,
+          "n_stored_actives": 1000,
+          "median_pchembl": 6.27,
+          "assay_scope": "B",
+          "chembl_total_count": 7310,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 259,
+          "confidence_ge7_count": 2000
+        },
+        "SCN5A": {
+          "chembl_target_id": "CHEMBL1980",
+          "uniprot_id": "Q14524",
+          "n_curated_dedup": 673,
+          "n_stored_actives": 673,
+          "median_pchembl": 5.44,
+          "assay_scope": "B",
+          "chembl_total_count": 790,
+          "raw_fetched": 790,
+          "unique_assays_checked": 100,
+          "confidence_ge7_count": 790
+        },
+        "CACNA1C": {
+          "chembl_target_id": "CHEMBL1940",
+          "uniprot_id": "Q13936",
+          "n_curated_dedup": 170,
+          "n_stored_actives": 170,
+          "median_pchembl": 5.725,
+          "assay_scope": "B,F",
+          "chembl_total_count": 203,
+          "raw_fetched": 203,
+          "unique_assays_checked": 64,
+          "confidence_ge7_count": 203
+        },
+        "KCNQ1": {
+          "chembl_target_id": "CHEMBL1866",
+          "uniprot_id": "P51787",
+          "n_curated_dedup": 32,
+          "n_stored_actives": 32,
+          "median_pchembl": 5.855,
+          "assay_scope": "B,F",
+          "chembl_total_count": 32,
+          "raw_fetched": 32,
+          "unique_assays_checked": 4,
+          "confidence_ge7_count": 32
+        },
+        "CHRNA4": {
+          "chembl_target_id": "CHEMBL1882",
+          "uniprot_id": "P43681",
+          "n_curated_dedup": 97,
+          "n_stored_actives": 97,
+          "median_pchembl": 7.4,
+          "assay_scope": "B,F",
+          "chembl_total_count": 97,
+          "raw_fetched": 97,
+          "unique_assays_checked": 4,
+          "confidence_ge7_count": 97
+        },
+        "GABRA1": {
+          "chembl_target_id": "CHEMBL1962",
+          "uniprot_id": "P14867",
+          "n_curated_dedup": 356,
+          "n_stored_actives": 356,
+          "median_pchembl": 7.72,
+          "assay_scope": "B",
+          "chembl_total_count": 378,
+          "raw_fetched": 378,
+          "unique_assays_checked": 51,
+          "confidence_ge7_count": 378
+        },
+        "GRIN1": {
+          "chembl_target_id": "CHEMBL2015",
+          "uniprot_id": "Q05586",
+          "n_curated_dedup": 126,
+          "n_stored_actives": 126,
+          "median_pchembl": 7.095,
+          "assay_scope": "B,F",
+          "chembl_total_count": 134,
+          "raw_fetched": 134,
+          "unique_assays_checked": 10,
+          "confidence_ge7_count": 134
+        },
+        "HTR3A": {
+          "chembl_target_id": "CHEMBL1899",
+          "uniprot_id": "P46098",
+          "n_curated_dedup": 851,
+          "n_stored_actives": 851,
+          "median_pchembl": 7.39,
+          "assay_scope": "B",
+          "chembl_total_count": 973,
+          "raw_fetched": 973,
+          "unique_assays_checked": 148,
+          "confidence_ge7_count": 973
+        },
+        "ACHE": {
+          "chembl_target_id": "CHEMBL220",
+          "uniprot_id": "P22303",
+          "n_curated_dedup": 1574,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.283,
+          "assay_scope": "B",
+          "chembl_total_count": 5841,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 253,
+          "confidence_ge7_count": 1999
+        },
+        "PTGS1": {
+          "chembl_target_id": "CHEMBL221",
+          "uniprot_id": "P23219",
+          "n_curated_dedup": 880,
+          "n_stored_actives": 880,
+          "median_pchembl": 5.77,
+          "assay_scope": "B",
+          "chembl_total_count": 1037,
+          "raw_fetched": 1037,
+          "unique_assays_checked": 220,
+          "confidence_ge7_count": 1037
+        },
+        "PTGS2": {
+          "chembl_target_id": "CHEMBL230",
+          "uniprot_id": "P35354",
+          "n_curated_dedup": 1633,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.25,
+          "assay_scope": "B",
+          "chembl_total_count": 4380,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 188,
+          "confidence_ge7_count": 2000
+        },
+        "MAOA": {
+          "chembl_target_id": "CHEMBL1951",
+          "uniprot_id": "P21397",
+          "n_curated_dedup": 1704,
+          "n_stored_actives": 1000,
+          "median_pchembl": 6.5,
+          "assay_scope": "B",
+          "chembl_total_count": 2214,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 379,
+          "confidence_ge7_count": 2000
+        },
+        "PDE3A": {
+          "chembl_target_id": "CHEMBL241",
+          "uniprot_id": "Q14432",
+          "n_curated_dedup": 598,
+          "n_stored_actives": 598,
+          "median_pchembl": 6.85,
+          "assay_scope": "B",
+          "chembl_total_count": 615,
+          "raw_fetched": 615,
+          "unique_assays_checked": 59,
+          "confidence_ge7_count": 615
+        },
+        "PDE4D": {
+          "chembl_target_id": "CHEMBL288",
+          "uniprot_id": "Q08499",
+          "n_curated_dedup": 1244,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.0,
+          "assay_scope": "B",
+          "chembl_total_count": 1548,
+          "raw_fetched": 1548,
+          "unique_assays_checked": 217,
+          "confidence_ge7_count": 1548
+        },
+        "LCK": {
+          "chembl_target_id": "CHEMBL258",
+          "uniprot_id": "P06239",
+          "n_curated_dedup": 1721,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.545,
+          "assay_scope": "B",
+          "chembl_total_count": 2199,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 373,
+          "confidence_ge7_count": 1996
+        },
+        "SLC6A3": {
+          "chembl_target_id": "CHEMBL238",
+          "uniprot_id": "Q01959",
+          "n_curated_dedup": 1524,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.152,
+          "assay_scope": "B",
+          "chembl_total_count": 4456,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 227,
+          "confidence_ge7_count": 1965
+        },
+        "SLC6A2": {
+          "chembl_target_id": "CHEMBL222",
+          "uniprot_id": "P23975",
+          "n_curated_dedup": 1573,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.415,
+          "assay_scope": "B",
+          "chembl_total_count": 4724,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 179,
+          "confidence_ge7_count": 1996
+        },
+        "SLC6A4": {
+          "chembl_target_id": "CHEMBL228",
+          "uniprot_id": "P31645",
+          "n_curated_dedup": 1578,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.89,
+          "assay_scope": "B",
+          "chembl_total_count": 6623,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 177,
+          "confidence_ge7_count": 1972
+        },
+        "AR": {
+          "chembl_target_id": "CHEMBL1871",
+          "uniprot_id": "P10275",
+          "n_curated_dedup": 1481,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.48,
+          "assay_scope": "B",
+          "chembl_total_count": 3730,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 203,
+          "confidence_ge7_count": 2000
+        },
+        "NR3C1": {
+          "chembl_target_id": "CHEMBL2034",
+          "uniprot_id": "P04150",
+          "n_curated_dedup": 1288,
+          "n_stored_actives": 1000,
+          "median_pchembl": 7.85,
+          "assay_scope": "B",
+          "chembl_total_count": 4482,
+          "raw_fetched": 2000,
+          "unique_assays_checked": 180,
+          "confidence_ge7_count": 1998
+        }
+      },
+      "build_elapsed_s": 361.43
+    },
+    "sider4": {
+      "artifact_path": "models/tab4/offtarget/sider4_index.joblib",
+      "artifact_size_bytes": 142150,
+      "source_dataset": "MoleculeNet SIDER 4 (sider.csv.gz)",
+      "n_input_rows": 1427,
+      "n_invalid_dropped": 62,
+      "n_excluded_inorganic_organometallic": 44,
+      "n_duplicate_salts_merged": 20,
+      "n_drugs": 1345,
+      "n_socs": 27,
+      "soc_names": [
+        "Hepatobiliary disorders",
+        "Metabolism and nutrition disorders",
+        "Product issues",
+        "Eye disorders",
+        "Investigations",
+        "Musculoskeletal and connective tissue disorders",
+        "Gastrointestinal disorders",
+        "Social circumstances",
+        "Immune system disorders",
+        "Reproductive system and breast disorders",
+        "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+        "General disorders and administration site conditions",
+        "Endocrine disorders",
+        "Surgical and medical procedures",
+        "Vascular disorders",
+        "Blood and lymphatic system disorders",
+        "Skin and subcutaneous tissue disorders",
+        "Congenital, familial and genetic disorders",
+        "Infections and infestations",
+        "Respiratory, thoracic and mediastinal disorders",
+        "Psychiatric disorders",
+        "Renal and urinary disorders",
+        "Pregnancy, puerperium and perinatal conditions",
+        "Ear and labyrinth disorders",
+        "Cardiac disorders",
+        "Nervous system disorders",
+        "Injury, poisoning and procedural complications"
+      ],
+      "build_elapsed_s": 15.01
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# requirements-train.txt — offline model training dependencies only (not needed at inference runtime).
+# Install with version protection for core scientific pins (rdkit, numpy).
+
+PyTDC
+lightgbm

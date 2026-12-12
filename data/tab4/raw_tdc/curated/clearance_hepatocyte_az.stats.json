@@ -1,0 +1,22 @@
+{
+  "n_input": 1213,
+  "n_valid_before_dedup": 1213,
+  "n_invalid_dropped": 0,
+  "n_excluded_inorganic_organometallic": 0,
+  "n_missing_target_dropped": 0,
+  "n_salts_stripped": 0,
+  "n_duplicate_groups": 193,
+  "n_duplicate_rows_removed": 193,
+  "n_ties_dropped": 0,
+  "n_output": 1020,
+  "task_type": "regression",
+  "dedup_key": "inchikey",
+  "pipeline_backend": "chembl_structure_pipeline",
+  "_cache_sig": "6253d792bbf58e85",
+  "source_datasets": [
+    "TDC clearance_hepatocyte_az"
+  ],
+  "dataverse_file_ids": [
+    4266187
+  ]
+}

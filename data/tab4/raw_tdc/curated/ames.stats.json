@@ -1,0 +1,22 @@
+{
+  "n_input": 7278,
+  "n_valid_before_dedup": 7277,
+  "n_invalid_dropped": 1,
+  "n_excluded_inorganic_organometallic": 0,
+  "n_missing_target_dropped": 0,
+  "n_salts_stripped": 0,
+  "n_duplicate_groups": 30,
+  "n_duplicate_rows_removed": 32,
+  "n_ties_dropped": 2,
+  "n_output": 7245,
+  "task_type": "classification",
+  "dedup_key": "inchikey",
+  "pipeline_backend": "chembl_structure_pipeline",
+  "_cache_sig": "9261eeb720e5467c",
+  "source_datasets": [
+    "TDC ames"
+  ],
+  "dataverse_file_ids": [
+    4259564
+  ]
+}

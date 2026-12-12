@@ -1,0 +1,22 @@
+{
+  "n_input": 7385,
+  "n_valid_before_dedup": 7385,
+  "n_invalid_dropped": 0,
+  "n_excluded_inorganic_organometallic": 0,
+  "n_missing_target_dropped": 0,
+  "n_salts_stripped": 0,
+  "n_duplicate_groups": 37,
+  "n_duplicate_rows_removed": 43,
+  "n_ties_dropped": 0,
+  "n_output": 7342,
+  "task_type": "regression",
+  "dedup_key": "inchikey",
+  "pipeline_backend": "chembl_structure_pipeline",
+  "_cache_sig": "52e758db5d322bc6",
+  "source_datasets": [
+    "TDC ld50_zhu"
+  ],
+  "dataverse_file_ids": [
+    4267146
+  ]
+}

@@ -137,6 +137,8 @@ From the simulations above, recurrent factors are (source: Thermodynamics and Ki
 - Treat absolute rates from accelerated methods as order-of-magnitude estimates unless validated.
 
 ## Related pages
+- [[structure-based-generative-design-and-kinetics-ml]]
+- [[multigranularity-moe-dissociation-kinetics]]
 - [[binding-thermodynamics]]
 - [[binding-free-energy]]
 - [[experimental-binding-assays]]

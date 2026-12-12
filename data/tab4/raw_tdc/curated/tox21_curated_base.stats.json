@@ -1,0 +1,9 @@
+{
+  "_cache_sig": "7afa357708a8d7cf",
+  "n_input_raw_compounds": 7831,
+  "n_valid_before_dedup": 7717,
+  "n_invalid_dropped": 114,
+  "n_excluded_inorganic_organometallic": 106,
+  "n_salts_stripped": 168,
+  "pipeline_backend": "chembl_structure_pipeline"
+}

@@ -18,4 +18,8 @@ py3Dmol
 requests
 fpdf2
 Pillow
+scikit-learn
+joblib
+xgboost
+chembl-structure-pipeline
 

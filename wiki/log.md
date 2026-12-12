@@ -337,3 +337,47 @@ Scanned the source repository `row/` and identified seven unlogged foundational 
 - Registered all 11 new pages (4 concepts + 7 source summaries) in `wiki/index.md` and integrated them into the **Advanced** and **MD Specialist** reading paths.
 - Total wiki pages: **68 markdown files** (36 concept pages, 30 source summaries, `index.md`, and `log.md`).
 - Graph integrity: **0 broken links**, **0 orphaned pages**, every new page has $\ge 3$ inbound links from relevant content pages.
+
+
+---
+
+## 2026-12-11 — Four-track Tab 4 expansion: 53 new PDFs ingested across Pocket Classification, QSAR/ADMET, Comprehensive Toxicity/Off-Target, and AI SBDD/Kinetics ML
+
+**Context and scope**
+
+Expanded the Bio_V2 LLM Wiki across all four parallel research tracks defined in `agent2.md`, ingesting all **53 new PDFs** in `row/` (bringing total cited sources in `row/` to **85/85** with 100% coverage). Every new page adheres strictly to the `agent2.md` template (`**Summary**`, `**Category**`, `**Sources**`, `**Last updated**: 2026-12-11`, `## Bio_V2 Implementation Notes`, `## Related pages`, and exact `(source: filename.pdf)` inline citations). Two long reference volumes (`Ugurlu2025PhD.pdf` and `medicinal-chemistry.pdf`) were partially ingested (TOC/abstract/scope), as explicitly flagged on their summary pages.
+
+**Track 1 — Pocket Functional Classification, Druggability, Allosteric & Cryptic Pockets (19 PDFs → 24 new pages)**
+
+- **Concept pages (6)**: `fpocket-and-mdpocket.md`, `p2rank-pocket-detection.md`, `pocket-druggability.md`, `active-site-classification-mcsa.md`, `allosteric-site-prediction.md`, `pocket-similarity.md`.
+- **Source summaries (18)**: `leguilloux-2009-fpocket.md`, `schmidtke-2010-fpocket-mdpocket.md`, `ribeiro-2018-mcsa.md`, `asd2023-allosteric-database.md`, `krivak-2018-p2rank.md`, `pycast-cavity-detection.md`, `hussein-2015-pockdrug.md`, `pocketbagger-2026-druggability.md` (combines `d6dd00147e.pdf` + `supplementary_pocketbagger_20260723_suppl.pdf`), `active-sites-in-silico-review-2022.md`, `pocket-similarity-review-2022.md`, `zero-shot-binding-site-prediction.md`, `greener-2015-allopred.md`, `xiao-2022-passer2.md`, `tian-2023-passer-webserver.md`, `ml-protein-allostery-review.md`, `vora-2025-fantastic-allosteric-sites.md`, `energy-landscape-plm-allostery.md`, `cryptic-pockets-physics-ai-review.md`.
+
+**Track 2 — QSAR, RDKit Structure Curation, OECD/Applicability Domain, ChEMBL, TDC/MoleculeNet & ADMET Platforms (15 PDFs → 21 new pages)**
+
+- **Concept pages (6)**: `qsar-modeling-and-oecd-principles.md`, `chemical-structure-curation-rdkit.md`, `applicability-domain-and-splitting.md`, `admet-prediction-platforms.md`, `molecular-ml-benchmarks-tdc-moleculenet.md`, `chembl-bioactivity-curation.md`.
+- **Source summaries (15)**: `bento-2020-chembl-structure-curation.md`, `zdrazil-2024-chembl-2023.md`, `cherkasov-2014-qsar-modeling.md`, `oecd-qsar-reporting-best-practices.md`, `neves-2018-qsar-virtual-screening.md`, `molecular-modeling-qsar-docking-ml.md`, `wu-2018-moleculenet.md`, `huang-2021-therapeutics-data-commons.md`, `scaffold-splits-admet-failures-2026.md`, `daina-2017-swissadme.md`, `pires-2015-pkcsm.md`, `admetlab-3-2024.md`, `remod-mol-reliability-multimodal.md`, `ugurlu-2025-phd-ml-drug-discovery.md` (partial ingestion), `medicinal-chemistry-textbook.md` (partial ingestion).
+
+**Track 3 — Comprehensive Toxicity & Off-Target / Polypharmacology (15 PDFs → 23 new pages)**
+
+- **Concept pages (8)**: `herg-cardiotoxicity.md`, `dili-hepatotoxicity.md`, `mutagenicity-ames-and-toxicophores.md`, `acute-toxicity-ld50-ghs-and-protox.md`, `adverse-outcome-pathways-aop.md`, `clinical-toxicity-clintox-and-sider.md`, `off-target-prediction-sea-and-safety44.md`, `drug-drug-interaction-prediction.md`.
+- **Source summaries (15)**: `vittorio-herg-ensemble-profiling.md`, `falcon-cano-herg-xgboost.md`, `banerjee-2024-protox-3.md`, `gayvert-2016-clintox-proctor.md`, `aop-21st-century-toxicology.md`, `dili-hili-in-silico-nams-review.md`, `mutagenicity-qsar-dl-read-across.md`, `ai-drug-toxicity-prediction-2025.md`, `lee-2025-ai-toxicity-prediction.md`, `csk-ddi-knowledge-graph.md`, `bowes-2012-safety44-profiling.md`, `kuhn-2016-sider-database.md`, `daina-2019-swisstargetprediction.md`, `wang-2016-improving-sea-target-prediction.md`, `target-prediction-similarity-ml-2020.md`.
+
+**Track 4 — Docking Scoring, Dissociation Kinetics ML, Flow Matching SBDD & Fast Structure Search (4 PDFs → 5 new pages)**
+
+- **Concept page (1)**: `structure-based-generative-design-and-kinetics-ml.md`.
+- **Source summaries (4)**: `biolm-score-probabilistic-potentials.md`, `multigranularity-moe-dissociation-kinetics.md`, `pfm-perturbed-flow-matching-sbdd.md`, `ssalign-protein-structure-search.md`.
+
+**Existing concept pages cross-linked (6)**
+
+- `binding-site-detection.md`: Linked all 6 new Pocket Classification concept pages.
+- `cryptic-and-allosteric-pockets.md`: Linked `allosteric-site-prediction`, `fpocket-and-mdpocket`, `p2rank-pocket-detection`, `pocket-druggability`, `pocket-similarity`, and `cryptic-pockets-physics-ai-review`.
+- `benchmarking-datasets.md`: Linked `molecular-ml-benchmarks-tdc-moleculenet`, `chembl-bioactivity-curation`, `applicability-domain-and-splitting`, and `clinical-toxicity-clintox-and-sider`.
+- `chemical-screening-artifacts.md`: Linked `chemical-structure-curation-rdkit`, `mutagenicity-ames-and-toxicophores`, `admet-prediction-platforms`, and `off-target-prediction-sea-and-safety44`.
+- `binding-kinetics.md`: Linked `structure-based-generative-design-and-kinetics-ml` and `multigranularity-moe-dissociation-kinetics`.
+- `scoring-functions.md`: Linked `structure-based-generative-design-and-kinetics-ml` and `biolm-score-probabilistic-potentials`.
+
+**Index and final verification**
+
+- Updated `wiki/index.md` with new thematic sections (`Pocket Classification`, `QSAR & ADMET`, `Toxicity & Off-Target`), updated `Scoring and machine learning` and `Source summaries`, and added the **Tab 4: Functional Pocket, QSAR & Comprehensive Safety** reading path.
+- Total wiki pages: **141 markdown files** (57 concept pages, 82 source summaries, `index.md`, and `log.md`).
+- Automated Python verification (`audit_wiki.py --check-index`): **0 broken links**, **0 orphan pages**, **0 unindexed pages**, **0 invalid source citations**, **100% template compliance** across all 73 new pages, and **85/85** `row/` files cited.

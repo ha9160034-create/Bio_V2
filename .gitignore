@@ -44,3 +44,9 @@ Desktop.ini
 
 # Local release artifacts (baseline image archive, logs, evidence)
 artifacts/
+
+# Desktop .NET build outputs and local distribution folder
+desktop/bin/
+desktop/obj/
+dist/
+

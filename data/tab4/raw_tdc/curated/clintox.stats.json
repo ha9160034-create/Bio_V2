@@ -1,0 +1,22 @@
+{
+  "n_input": 1478,
+  "n_valid_before_dedup": 1461,
+  "n_invalid_dropped": 17,
+  "n_excluded_inorganic_organometallic": 15,
+  "n_missing_target_dropped": 0,
+  "n_salts_stripped": 17,
+  "n_duplicate_groups": 50,
+  "n_duplicate_rows_removed": 96,
+  "n_ties_dropped": 40,
+  "n_output": 1365,
+  "task_type": "classification",
+  "dedup_key": "inchikey",
+  "pipeline_backend": "chembl_structure_pipeline",
+  "_cache_sig": "7d6905082f3c7fd1",
+  "source_datasets": [
+    "TDC clintox"
+  ],
+  "dataverse_file_ids": [
+    4259572
+  ]
+}

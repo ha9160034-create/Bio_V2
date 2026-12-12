@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "description": "Offline curated M-CSA, UniProt, and ASD2023 active-site and allosteric-site annotation cache for Bio_V2 Tab 4 Functional Pocket Classification.",
+  "sources": [
+    "wiki/active-site-classification-mcsa.md",
+    "wiki/allosteric-site-prediction.md",
+    "docking/presets.py"
+  ],
+  "entries_by_pdb": {
+    "1M17": {
+      "pdb_id": "1M17",
+      "uniprot_id": "P00533",
+      "protein_name": "EGFR Tyrosine Kinase Domain (Wild-Type, mature numbering)",
+      "ec_number": "2.7.10.1",
+      "mcsa_id": "M-CSA:000084",
+      "numbering_offset_from_uniprot": -24,
+      "oligomeric_cooperativity": false,
+      "chains": ["A"],
+      "co_crystal_ligand": "AQ4",
+      "mcsa_catalytic_residues": [
+        "K721", "E738", "R812", "D813", "N818", "D831"
+      ],
+      "uniprot_binding_residues": [
+        "L694", "G695", "S696", "G697", "A698", "F699", "G700", "T701", "V702",
+        "A719", "K721", "E738", "M742", "L764", "T766", "Q767", "L768", "M769",
+        "P770", "F771", "G772", "C773", "R812", "D813", "N818", "L820", "T830",
+        "D831", "F832", "G833", "L834"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "EGFR Type III Proximal Allosteric Pocket (EAI045/JBJ site)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD01940000_1",
+          "residues": ["I735", "E738", "M742", "L753", "L754", "L764", "T766", "D831", "F832", "L834"],
+          "notes": "Type III proximal allosteric pocket adjacent to C-helix and DFG motif; overlaps back-pocket of ATP cleft."
+        },
+        {
+          "site_name": "EGFR Asymmetric Dimer Activator Interface (C-lobe)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD01940000_2",
+          "residues": ["I917", "Y920", "V924", "M928", "I941", "D946"],
+          "notes": "Distal C-lobe allosteric dimerization interface."
+        }
+      ]
+    },
+    "2JIT": {
+      "pdb_id": "2JIT",
+      "uniprot_id": "P00533",
+      "protein_name": "EGFR Tyrosine Kinase Domain (T790M Gatekeeper Mutant, canonical precursor numbering)",
+      "ec_number": "2.7.10.1",
+      "mcsa_id": "M-CSA:000084",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A", "B"],
+      "co_crystal_ligand": "",
+      "mcsa_catalytic_residues": [
+        "K745", "E762", "R836", "D837", "N842", "D855"
+      ],
+      "uniprot_binding_residues": [
+        "L718", "G719", "S720", "G721", "A722", "F723", "G724", "T725", "V726",
+        "A743", "K745", "E762", "M766", "L788", "M790", "Q791", "L792", "M793",
+        "P794", "F795", "G796", "C797", "R836", "D837", "N842", "L844", "T854",
+        "D855", "F856", "G857", "L858"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "EGFR T790M Type III Allosteric Pocket (EAI045/JBJ site)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD01940000_1",
+          "residues": ["I759", "E762", "M766", "L777", "L778", "L788", "M790", "D855", "F856", "L858"],
+          "notes": "T790M-selective Type III allosteric pocket opened in DFG-out/C-helix-out states."
+        },
+        {
+          "site_name": "EGFR Asymmetric Dimer Activator Interface (C-lobe)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD01940000_2",
+          "residues": ["I941", "Y944", "V948", "M952", "I965", "D970"],
+          "notes": "Distal C-lobe allosteric dimerization interface."
+        }
+      ]
+    },
+    "1IEP": {
+      "pdb_id": "1IEP",
+      "uniprot_id": "P00519",
+      "protein_name": "ABL1 Tyrosine Kinase Domain (Wild-Type, Imatinib complex)",
+      "ec_number": "2.7.10.2",
+      "mcsa_id": "M-CSA:000084",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A", "B"],
+      "co_crystal_ligand": "STI",
+      "mcsa_catalytic_residues": [
+        "K271", "E286", "R362", "D363", "N368", "D381"
+      ],
+      "uniprot_binding_residues": [
+        "L248", "G249", "G250", "G251", "Q252", "Y253", "G254", "E255", "V256",
+        "A269", "K271", "E286", "M290", "I313", "T315", "E316", "F317", "M318",
+        "T319", "Y320", "G321", "R362", "D363", "N368", "L370", "A380", "D381",
+        "F382", "G383"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "ABL1 Myristoyl Allosteric Pocket (Asciminib / STAMP site)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD01140000_1",
+          "residues": ["R332", "A337", "L340", "L341", "A344", "Y435", "C464", "P465", "V468", "L491", "F493", "E494", "I496", "I502", "V506", "L510"],
+          "notes": "Canonical Type IV distal C-lobe myristoyl-binding allosteric pocket."
+        }
+      ]
+    },
+    "3QRJ": {
+      "pdb_id": "3QRJ",
+      "uniprot_id": "P00519",
+      "protein_name": "ABL1 Tyrosine Kinase Domain (T315I Gatekeeper Mutant)",
+      "ec_number": "2.7.10.2",
+      "mcsa_id": "M-CSA:000084",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A", "B"],
+      "co_crystal_ligand": "919",
+      "mcsa_catalytic_residues": [
+        "K271", "E286", "R362", "D363", "N368", "D381"
+      ],
+      "uniprot_binding_residues": [
+        "L248", "G249", "G250", "G251", "Q252", "Y253", "G254", "E255", "V256",
+        "A269", "K271", "E286", "M290", "I313", "I315", "E316", "F317", "M318",
+        "T319", "Y320", "G321", "R362", "D363", "N368", "L370", "A380", "D381",
+        "F382", "G383"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "ABL1 Myristoyl Allosteric Pocket (Asciminib / STAMP site)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD01140000_1",
+          "residues": ["R332", "A337", "L340", "L341", "A344", "Y435", "C464", "P465", "V468", "L491", "F493", "E494", "I496", "I502", "V506", "L510"],
+          "notes": "Canonical Type IV distal C-lobe myristoyl-binding allosteric pocket."
+        }
+      ]
+    },
+    "5MO4": {
+      "pdb_id": "5MO4",
+      "uniprot_id": "P00519",
+      "protein_name": "ABL1 Kinase Domain with Asciminib (Myristoyl Allosteric Site) & Nilotinib",
+      "ec_number": "2.7.10.2",
+      "mcsa_id": "M-CSA:000084",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A"],
+      "co_crystal_ligand": "NIL",
+      "mcsa_catalytic_residues": [
+        "K271", "E286", "R362", "D363", "N368", "D381"
+      ],
+      "uniprot_binding_residues": [
+        "L248", "Y253", "K271", "E286", "T315", "E316", "F317", "M318", "D363", "N368", "D381", "F382", "G383"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "ABL1 Myristoyl Allosteric Pocket (Asciminib / STAMP site)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD01140000_1",
+          "residues": ["R332", "A337", "L340", "L341", "A344", "Y435", "C464", "P465", "V468", "L491", "F493", "E494", "I496", "I502", "V506", "L510"],
+          "notes": "Experimentally validated distal Type IV allosteric site; missed by 3D DL detectors (Vora & Yadav 2025)."
+        }
+      ]
+    },
+    "1UWH": {
+      "pdb_id": "1UWH",
+      "uniprot_id": "P15056",
+      "protein_name": "BRAF Serine/Threonine-Protein Kinase (Wild-Type)",
+      "ec_number": "2.7.11.1",
+      "mcsa_id": "M-CSA:000084",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A", "B"],
+      "co_crystal_ligand": "BAX",
+      "mcsa_catalytic_residues": [
+        "K483", "E501", "R575", "D576", "N581", "D594"
+      ],
+      "uniprot_binding_residues": [
+        "I463", "G464", "S465", "G466", "S467", "F468", "G469", "T470", "V471",
+        "A481", "K483", "E501", "L505", "L514", "I527", "T529", "Q530", "W531",
+        "C532", "G534", "S535", "S536", "H574", "R575", "D576", "N581", "F583",
+        "G593", "D594", "F595", "G596", "V600"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "BRAF Dimerization Interface (RKTR / R509 allosteric switch)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD02390000_1",
+          "residues": ["R509", "H510", "V511", "N512", "L505", "F516", "M517"],
+          "notes": "Allosteric RAF dimer interface regulating paradoxical kinase activation."
+        }
+      ]
+    },
+    "3OG7": {
+      "pdb_id": "3OG7",
+      "uniprot_id": "P15056",
+      "protein_name": "BRAF V600E Kinase Domain with Vemurafenib",
+      "ec_number": "2.7.11.1",
+      "mcsa_id": "M-CSA:000084",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A", "B"],
+      "co_crystal_ligand": "032",
+      "mcsa_catalytic_residues": [
+        "K483", "E501", "R575", "D576", "N581", "D594"
+      ],
+      "uniprot_binding_residues": [
+        "I463", "G464", "S465", "G466", "S467", "F468", "G469", "T470", "V471",
+        "A481", "K483", "E501", "L505", "L514", "I527", "T529", "Q530", "W531",
+        "C532", "G534", "S535", "S536", "H574", "R575", "D576", "N581", "F583",
+        "G593", "D594", "F595", "G596", "E600"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "BRAF Dimerization Interface (RKTR / R509 allosteric switch)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD02390000_1",
+          "residues": ["R509", "H510", "V511", "N512", "L505", "F516", "M517"],
+          "notes": "Allosteric RAF dimer interface."
+        }
+      ]
+    },
+    "1HCK": {
+      "pdb_id": "1HCK",
+      "uniprot_id": "P24941",
+      "protein_name": "Cyclin-Dependent Kinase 2 (CDK2) with ATP",
+      "ec_number": "2.7.11.22",
+      "mcsa_id": "M-CSA:000084",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A"],
+      "co_crystal_ligand": "ATP",
+      "mcsa_catalytic_residues": [
+        "K33", "E51", "R126", "D127", "N132", "D145"
+      ],
+      "uniprot_binding_residues": [
+        "I10", "G11", "E12", "G13", "T14", "Y15", "G16", "V18", "A31", "K33",
+        "E51", "V64", "F80", "E81", "F82", "L83", "H84", "Q85", "D86", "K89",
+        "D127", "N132", "L134", "A144", "D145", "F146", "G147"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "CDK2 ANS Type III Allosteric Pocket (adjacent to PSTAIRE helix)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD00320000_1",
+          "residues": ["V34", "I35", "R36", "L37", "D38", "I49", "R50", "E51", "I52", "S53", "L54", "L55", "K56", "L66", "L76", "L78", "F146"],
+          "notes": "Experimentally validated ANS allosteric pocket (PDB 3PXF)."
+        }
+      ]
+    },
+    "3PXF": {
+      "pdb_id": "3PXF",
+      "uniprot_id": "P24941",
+      "protein_name": "Cyclin-Dependent Kinase 2 (CDK2) with Allosteric ANS Modulator",
+      "ec_number": "2.7.11.22",
+      "mcsa_id": "M-CSA:000084",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A"],
+      "co_crystal_ligand": "2AN",
+      "mcsa_catalytic_residues": [
+        "K33", "E51", "R126", "D127", "N132", "D145"
+      ],
+      "uniprot_binding_residues": [
+        "I10", "G11", "E12", "G13", "T14", "Y15", "G16", "V18", "A31", "K33",
+        "E51", "V64", "F80", "E81", "F82", "L83", "H84", "Q85", "D86", "K89",
+        "D127", "N132", "L134", "A144", "D145", "F146", "G147"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "CDK2 ANS Type III Allosteric Pocket (adjacent to PSTAIRE helix)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD00320000_1",
+          "residues": ["V34", "I35", "R36", "L37", "D38", "I49", "R50", "E51", "I52", "S53", "L54", "L55", "K56", "L66", "L76", "L78", "F146"],
+          "notes": "Experimentally validated ANS allosteric pocket."
+        }
+      ]
+    },
+    "2HHB": {
+      "pdb_id": "2HHB",
+      "uniprot_id": "P69905",
+      "protein_name": "Human Deoxyhemoglobin (HbA Tetramer)",
+      "ec_number": "",
+      "mcsa_id": "",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": true,
+      "chains": ["A", "B", "C", "D"],
+      "co_crystal_ligand": "HEM",
+      "mcsa_catalytic_residues": [],
+      "uniprot_binding_residues": [
+        "F43", "H45", "F46", "H58", "K61", "V62", "L83", "H87", "L91", "V93", "F98", "L101", "L129", "L136"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "Hemoglobin Alpha-Globin N-Terminal Allosteric Cleft (Voxelotor site)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD00450000_1",
+          "residues": ["V1", "L2", "S3", "P4", "A5", "D6", "K7", "T8", "S131", "T134", "S138", "K139", "Y140", "R141"],
+          "notes": "Allosteric R-state stabilizer site (oligomeric cooperativity target; C-alpha ENM unreliable per Greener & Sternberg 2015)."
+        }
+      ]
+    },
+    "2HBS": {
+      "pdb_id": "2HBS",
+      "uniprot_id": "P69905",
+      "protein_name": "Human Deoxyhemoglobin S (HbS Sickle Cell Tetramer)",
+      "ec_number": "",
+      "mcsa_id": "",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": true,
+      "chains": ["A", "B", "C", "D"],
+      "co_crystal_ligand": "HEM",
+      "mcsa_catalytic_residues": [],
+      "uniprot_binding_residues": [
+        "F43", "H45", "F46", "H58", "K61", "V62", "L83", "H87", "L91", "V93", "F98", "L101", "L129", "L136"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "Hemoglobin Alpha-Globin N-Terminal Allosteric Cleft (Voxelotor site)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD00450000_1",
+          "residues": ["V1", "L2", "S3", "P4", "A5", "D6", "K7", "T8", "S131", "T134", "S138", "K139", "Y140", "R141"],
+          "notes": "Allosteric R-state stabilizer site (oligomeric cooperativity target; C-alpha ENM unreliable per Greener & Sternberg 2015)."
+        }
+      ]
+    },
+    "7VH8": {
+      "pdb_id": "7VH8",
+      "uniprot_id": "P0DTD1",
+      "protein_name": "SARS-CoV-2 Main Protease (Mpro) with Nirmatrelvir",
+      "ec_number": "3.4.22.69",
+      "mcsa_id": "M-CSA:000991",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A"],
+      "co_crystal_ligand": "4WI",
+      "mcsa_catalytic_residues": ["H41", "C145"],
+      "uniprot_binding_residues": [
+        "T25", "T26", "L27", "H41", "M49", "F140", "L141", "N142", "G143",
+        "S144", "C145", "H163", "H164", "M165", "E166", "L167", "P168",
+        "H172", "D187", "R188", "Q189", "T190", "Q192"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "SARS-CoV-2 Mpro C-Terminal Dimerization Allosteric Pocket (Pelitinib site)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD09120000_1",
+          "residues": ["I213", "L253", "Q256", "V297", "R298", "C300", "S301"],
+          "notes": "Experimentally validated allosteric pocket at the C-terminal dimer interface."
+        }
+      ]
+    },
+    "8D4N": {
+      "pdb_id": "8D4N",
+      "uniprot_id": "P0DTD1",
+      "protein_name": "SARS-CoV-2 Main Protease (Mpro E166Q Mutant, Apo)",
+      "ec_number": "3.4.22.69",
+      "mcsa_id": "M-CSA:000991",
+      "numbering_offset_from_uniprot": 0,
+      "oligomeric_cooperativity": false,
+      "chains": ["A"],
+      "co_crystal_ligand": "",
+      "mcsa_catalytic_residues": ["H41", "C145"],
+      "uniprot_binding_residues": [
+        "T25", "T26", "L27", "H41", "M49", "F140", "L141", "N142", "G143",
+        "S144", "C145", "H163", "H164", "M165", "Q166", "L167", "P168",
+        "H172", "D187", "R188", "Q189", "T190", "Q192"
+      ],
+      "allosteric_sites": [
+        {
+          "site_name": "SARS-CoV-2 Mpro C-Terminal Dimerization Allosteric Pocket (Pelitinib site)",
+          "source": "ASD2023_experimental",
+          "asd_id": "ASD09120000_1",
+          "residues": ["I213", "L253", "Q256", "V297", "R298", "C300", "S301"],
+          "notes": "Experimentally validated allosteric pocket at the C-terminal dimer interface."
+        }
+      ]
+    }
+  },
+  "entries_by_uniprot": {
+    "P00533": ["1M17", "2JIT"],
+    "P00519": ["1IEP", "3QRJ", "5MO4"],
+    "P15056": ["1UWH", "3OG7"],
+    "P24941": ["1HCK", "3PXF"],
+    "P69905": ["2HHB", "2HBS"],
+    "P0DTD1": ["7VH8", "8D4N"]
+  }
+}

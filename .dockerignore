@@ -1,8 +1,17 @@
 .git
 __pycache__
+**/__pycache__
 *.pyc
+**/*.pyc
 venv
 .venv
+.pytest_cache
+.biobio_gui_profile
+desktop
+dist
+BIOBIO.exe
+scripts
+comparison_run.log
 md_runs/*
 docking_runs/*
 artifacts/*

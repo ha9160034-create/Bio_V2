@@ -1,0 +1,22 @@
+{
+  "n_input": 12092,
+  "n_valid_before_dedup": 12051,
+  "n_invalid_dropped": 41,
+  "n_excluded_inorganic_organometallic": 41,
+  "n_missing_target_dropped": 0,
+  "n_salts_stripped": 454,
+  "n_duplicate_groups": 31,
+  "n_duplicate_rows_removed": 36,
+  "n_ties_dropped": 2,
+  "n_output": 12015,
+  "task_type": "classification",
+  "dedup_key": "inchikey",
+  "pipeline_backend": "chembl_structure_pipeline",
+  "_cache_sig": "1ce7983b996b9bf5",
+  "source_datasets": [
+    "TDC cyp2c9_veith"
+  ],
+  "dataverse_file_ids": [
+    4259577
+  ]
+}

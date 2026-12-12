@@ -1,0 +1,22 @@
+{
+  "n_input": 1219,
+  "n_valid_before_dedup": 1219,
+  "n_invalid_dropped": 0,
+  "n_excluded_inorganic_organometallic": 0,
+  "n_missing_target_dropped": 0,
+  "n_salts_stripped": 0,
+  "n_duplicate_groups": 7,
+  "n_duplicate_rows_removed": 7,
+  "n_ties_dropped": 0,
+  "n_output": 1212,
+  "task_type": "classification",
+  "dedup_key": "inchikey",
+  "pipeline_backend": "chembl_structure_pipeline",
+  "_cache_sig": "590efa7227a3cbd0",
+  "source_datasets": [
+    "TDC pgp_broccatelli"
+  ],
+  "dataverse_file_ids": [
+    4259597
+  ]
+}

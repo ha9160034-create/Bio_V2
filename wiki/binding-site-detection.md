@@ -83,6 +83,12 @@ A predicted site should be tested before a full screen (source: Protein–Ligand
 - **Scoring-driven false pocket** — a hydrophobic surface patch scores well without being druggable.
 
 ## Related pages
+- [[fpocket-and-mdpocket]]
+- [[p2rank-pocket-detection]]
+- [[pocket-druggability]]
+- [[active-site-classification-mcsa]]
+- [[allosteric-site-prediction]]
+- [[pocket-similarity]]
 - [[virtual-screening]]
 - [[protein-ligand-docking]]
 - [[cryptic-and-allosteric-pockets]]

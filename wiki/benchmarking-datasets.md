@@ -184,6 +184,10 @@ A good training or test set should satisfy (source: Scoring functions and their 
 7. Validate prospectively where possible (source: Protein–Ligand Docking in the Machine-Learning Era.md).
 
 ## Related pages
+- [[molecular-ml-benchmarks-tdc-moleculenet]]
+- [[chembl-bioactivity-curation]]
+- [[applicability-domain-and-splitting]]
+- [[clinical-toxicity-clintox-and-sider]]
 - [[scoring-functions]]
 - [[machine-learning-scoring-functions]]
 - [[deep-learning-docking]]

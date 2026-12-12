@@ -132,6 +132,8 @@ Enrichment is similarly inconsistent. At the top 5% of four screened databases, 
 Current scoring functions remain far from universally accurate. Key problems are the treatment of desolvation and entropy, the lack of universal weighting coefficients, transition-metal parameterization, test-set dependence, and the difficulty of comparing functions evaluated on different datasets (source: Scoring functions and their evaluation methods for protein-ligand docking_ recent advances and future directions.md).
 
 ## Related pages
+- [[structure-based-generative-design-and-kinetics-ml]]
+- [[biolm-score-probabilistic-potentials]]
 - [[protein-ligand-docking]]
 - [[machine-learning-scoring-functions]]
 - [[autodock-vina]]

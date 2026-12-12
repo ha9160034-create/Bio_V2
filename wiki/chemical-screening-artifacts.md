@@ -66,6 +66,10 @@ In professional structure-based drug design cascades, chemical artifact mitigati
 3. **Wet-lab confirmation**: All purchased hits must pass detergent sensitivity ($0.01\%\text{ Triton X-100}$) and orthogonal biophysical validation (ITC/SPR) before initiating synthetic hit-to-lead chemistry (source: The Light and Dark Sides of Virtual Screening.pdf).
 
 ## Related pages
+- [[chemical-structure-curation-rdkit]]
+- [[mutagenicity-ames-and-toxicophores]]
+- [[admet-prediction-platforms]]
+- [[off-target-prediction-sea-and-safety44]]
 - [[virtual-screening]]
 - [[docking-failure-modes]]
 - [[experimental-binding-assays]]

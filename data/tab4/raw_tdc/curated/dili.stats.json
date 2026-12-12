@@ -1,0 +1,22 @@
+{
+  "n_input": 475,
+  "n_valid_before_dedup": 471,
+  "n_invalid_dropped": 4,
+  "n_excluded_inorganic_organometallic": 4,
+  "n_missing_target_dropped": 0,
+  "n_salts_stripped": 7,
+  "n_duplicate_groups": 0,
+  "n_duplicate_rows_removed": 0,
+  "n_ties_dropped": 0,
+  "n_output": 471,
+  "task_type": "classification",
+  "dedup_key": "inchikey",
+  "pipeline_backend": "chembl_structure_pipeline",
+  "_cache_sig": "4a707cc0c30b1507",
+  "source_datasets": [
+    "TDC dili"
+  ],
+  "dataverse_file_ids": [
+    4259585
+  ]
+}

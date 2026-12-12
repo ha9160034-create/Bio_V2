@@ -1,0 +1,22 @@
+{
+  "n_input": 667,
+  "n_valid_before_dedup": 667,
+  "n_invalid_dropped": 0,
+  "n_excluded_inorganic_organometallic": 0,
+  "n_missing_target_dropped": 0,
+  "n_salts_stripped": 8,
+  "n_duplicate_groups": 2,
+  "n_duplicate_rows_removed": 2,
+  "n_ties_dropped": 0,
+  "n_output": 665,
+  "task_type": "regression",
+  "dedup_key": "inchikey",
+  "pipeline_backend": "chembl_structure_pipeline",
+  "_cache_sig": "066a5c2eefbf4e3b",
+  "source_datasets": [
+    "TDC half_life_obach"
+  ],
+  "dataverse_file_ids": [
+    4266799
+  ]
+}

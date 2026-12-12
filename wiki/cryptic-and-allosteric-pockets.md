@@ -71,6 +71,12 @@ Because rigid-receptor docking protocols cannot accommodate sidechain rearrangem
 MD simulations of the M2 muscarinic acetylcholine receptor showed how allosteric modulators change the conformation of the orthosteric site: the orthosteric ligand N-methyl scopolamine favors an enlarged allosteric site; the positive modulator alcuronium requires the larger site, whereas the negative modulator does not. A designed modulator predicted to need a larger pocket had fourfold less negative cooperativity, even though its affinity was higher — a direct experimental validation of a simulation-derived allosteric mechanism (source: Molecular dynamics simulation for all.md).
 
 ## Related pages
+- [[allosteric-site-prediction]]
+- [[fpocket-and-mdpocket]]
+- [[p2rank-pocket-detection]]
+- [[pocket-druggability]]
+- [[pocket-similarity]]
+- [[cryptic-pockets-physics-ai-review]]
 - [[binding-site-detection]]
 - [[mixed-solvent-molecular-dynamics]]
 - [[gromacs-protein-ligand-protocol]]
