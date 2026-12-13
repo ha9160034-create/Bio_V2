@@ -31,6 +31,8 @@ def initialize_session_state():
         'h_selected_chain': None, 'm_selected_chain': None,
         'h_id_in_val': '', 'm_id_in_val': '',
         'analysis_screenshots': [],
+        'safety_screenshots': [],
+        'current_tab4_result': None,
     }
     for key, val in defaults.items():
         if key not in st.session_state:
@@ -53,6 +55,7 @@ def invalidate_dependent_results(reason: str) -> None:
         "chk_comp_override_pocket",
         "comp_ref_lig_resname", "comp_ref_lig_chain", "comp_ref_lig_seq",
         "analysis_screenshots",
+        "safety_screenshots", "current_tab4_result", "tab4_input_fingerprint",
     }
     for key in keys:
         st.session_state.pop(key, None)

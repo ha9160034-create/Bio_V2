@@ -142,7 +142,9 @@ def estimate_pocket_sasa(
     probe_radius: float = 1.4,
 ) -> Tuple[float, float, float, float]:
     """Estimate total, polar, and apolar SASA (A^2) + mean RSA for pocket lining residues."""
-    if len(pocket_atom_indices) == 0:
+    n_atoms = len(all_atoms)
+    valid_indices = [int(i) for i in pocket_atom_indices if 0 <= int(i) < n_atoms]
+    if not valid_indices or n_atoms == 0:
         return 0.0, 0.0, 0.0, 0.5
 
     n_pts = len(_UNIT_SPHERE_42)
@@ -153,8 +155,7 @@ def estimate_pocket_sasa(
     radii_all = np.array([VDW_RADII.get(a.element, 1.70) + probe_radius for a in all_atoms], dtype=np.float64)
     max_rad = float(radii_all.max())
 
-    for a_idx in pocket_atom_indices:
-        idx = int(a_idx)
+    for idx in valid_indices:
         atom = all_atoms[idx]
         r_i = radii_all[idx]
         center_i = all_atom_coords[idx]
@@ -224,8 +225,15 @@ def compute_pocket_descriptors(
         else:
             vol_a3 = estimate_pocket_volume_a3(s_coords, s_radii)
 
+        # Defensive bounds filtering so out-of-range indices can never raise IndexError
+        n_all_atoms = len(all_atoms)
+        valid_atom_indices = np.array(
+            [int(i) for i in p.atom_indices if 0 <= int(i) < n_all_atoms],
+            dtype=np.int64,
+        )
+
         total_sasa, polar_sasa, apolar_sasa, mean_rsa = estimate_pocket_sasa(
-            p.atom_indices, all_coords, all_atoms, all_tree
+            valid_atom_indices, all_coords, all_atoms, all_tree
         )
         if "total sasa" in p.fpocket_info:
             total_sasa = float(p.fpocket_info["total sasa"])
@@ -265,8 +273,8 @@ def compute_pocket_descriptors(
         res_map: Dict[str, str] = {}
         polar_atom_count = 0
         atom_bf = []
-        for a_idx in p.atom_indices:
-            a = all_atoms[int(a_idx)]
+        for idx in valid_atom_indices:
+            a = all_atoms[int(idx)]
             res_map[a.residue_key] = a.resname
             if PAULING_EN.get(a.element, 2.55) >= 2.8:
                 polar_atom_count += 1
@@ -277,7 +285,7 @@ def compute_pocket_descriptors(
         hydro_score = float(np.mean([MONERA_HYDROPHOBICITY.get(r, 0.0) for r in resnames_list])) if resnames_list else 0.0
         polarity_score = float(sum(1.0 for r in resnames_list if r in POLAR_RESNAMES))
         charge_score = float(sum(RESIDUE_CHARGE.get(r, 0.0) for r in resnames_list))
-        prop_polar_atoms = float(polar_atom_count / max(1, len(p.atom_indices)))
+        prop_polar_atoms = float(polar_atom_count / max(1, len(valid_atom_indices)))
         aromatic_frac = float(sum(1 for r in resnames_list if r in AROMATIC_RESNAMES) / n_res)
 
         if bf_std > 1e-4 and atom_bf:

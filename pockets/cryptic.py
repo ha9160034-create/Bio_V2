@@ -30,6 +30,7 @@ from scipy.spatial import cKDTree
 
 from pockets.detectors import (
     PAULING_EN,
+    STANDARD_AA_3TO1,
     WATER_RESNAMES,
     WHITELISTED_COFACTORS,
     ProteinAtom,
@@ -37,6 +38,17 @@ from pockets.detectors import (
     compute_alpha_spheres,
     infer_element,
     is_hydrogen,
+)
+
+# Standard amino acids (including GROMACS/AMBER/CHARMM protonation variants) plus whitelisted
+# catalytic cofactors. Enforced on both ATOM and HETATM records so GROMACS ligand ATOM records
+# (e.g. ERL, ERLO, ERLOT, LIG, UNL) and ions/solvents are excluded cleanly.
+_GROMACS_AA_VARIANTS = {
+    "ASH", "GLH", "LYN", "CYX", "CYM", "CYN", "ARN",
+    "HISA", "HISB", "HISH",
+}
+_ALLOWED_TRAJECTORY_RESNAMES = (
+    set(STANDARD_AA_3TO1.keys()) | _GROMACS_AA_VARIANTS | set(WHITELISTED_COFACTORS)
 )
 
 
@@ -89,11 +101,19 @@ def _iter_pdb_models(
             if len(line) >= 78 and line[76:78].strip().upper() == "H":
                 continue
 
+            resname_full = line[17:21].strip().upper()
             resname = line[17:20].strip().upper()
-            if resname in WATER_RESNAMES:
+            if resname in WATER_RESNAMES or resname_full in WATER_RESNAMES:
                 continue
-            if rec == "HETATM" and resname != "MSE" and resname not in WHITELISTED_COFACTORS:
+            # Filter retained atoms to standard amino acids (+ GROMACS variants) and whitelisted
+            # catalytic cofactors regardless of ATOM vs HETATM record type so GROMACS ligand ATOM
+            # records (e.g. ERL, ERLO, LIG, UNL) and non-protein residues are excluded cleanly.
+            if resname_full not in _ALLOWED_TRAJECTORY_RESNAMES:
                 continue
+            if resname_full in ("HISA", "HISB", "HISH"):
+                resname = "HIS"
+            else:
+                resname = resname_full
 
             chain = (line[21].strip().upper() if len(line) > 21 else "A") or "A"
             if target_chain and chain != target_chain:

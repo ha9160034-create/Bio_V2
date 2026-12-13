@@ -19,6 +19,7 @@ Wiki References (Mandatory Traceability):
 
 from __future__ import annotations
 
+from dataclasses import replace
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
@@ -36,7 +37,7 @@ from pockets.descriptors import (
     evaluate_volume_window,
     score_pocket_druggability,
 )
-from pockets.detectors import RawPocket, detect_pockets, parse_ligand_heavy_coords
+from pockets.detectors import ProteinAtom, RawPocket, detect_pockets, parse_ligand_heavy_coords
 from safety.schemas import (
     PocketAnalysisReport,
     PocketCandidate,
@@ -319,6 +320,94 @@ def _resolve_pdb_inputs(ctx: Tab4InputContext) -> Tuple[str, Optional[str], str,
     return receptor_text, receptor_path, docked_pdbqt, ref_ligand, md_traj_path
 
 
+def _remap_cryptic_pockets_to_static_atoms(
+    cryptic_pockets: Sequence[RawPocket],
+    static_atoms: Sequence[ProteinAtom],
+) -> List[RawPocket]:
+    """Remap MD-derived cryptic pocket atom indices onto the static receptor `atoms` array.
+
+    MD trajectories (e.g., GROMACS `trjconv`) can differ in atom count or ordering from the
+    static crystal PDB (e.g., terminal `OC1`/`OC2`, hydrogens/ligands stripped, or chain shifts).
+    Remaps by exact `residue_key` (`CHAIN:RESSEQ`), falling back to `resseq` and finally nearest
+    spatial neighbors so every `atom_indices` entry strictly satisfies `0 <= idx < len(static_atoms)`.
+    """
+    n_static = len(static_atoms)
+    if not cryptic_pockets:
+        return []
+    if n_static == 0:
+        return [
+            replace(cp, atom_indices=np.empty((0,), dtype=np.int64))
+            for cp in cryptic_pockets
+        ]
+
+    res_key_to_indices: Dict[str, List[int]] = {}
+    resseq_to_indices: Dict[int, List[int]] = {}
+    for idx, atom in enumerate(static_atoms):
+        res_key_to_indices.setdefault(atom.residue_key, []).append(idx)
+        resseq_to_indices.setdefault(atom.resseq, []).append(idx)
+
+    static_coords = np.array([[a.x, a.y, a.z] for a in static_atoms], dtype=np.float64)
+    static_tree = cKDTree(static_coords)
+
+    remapped: List[RawPocket] = []
+    for cp in cryptic_pockets:
+        matched: Set[int] = set()
+
+        # 1. Primary mapping: exact residue_key ('CHAIN:RESSEQ')
+        for rkey in cp.residues:
+            for idx in res_key_to_indices.get(rkey, ()):
+                matched.add(idx)
+
+        # 2. Secondary mapping: residue sequence number (handles chain-ID relabeling in MD)
+        if not matched:
+            for rkey in cp.residues:
+                tail = rkey.rsplit(":", 1)[-1]
+                try:
+                    rnum = int(tail)
+                except ValueError:
+                    continue
+                for idx in resseq_to_indices.get(rnum, ()):
+                    matched.add(idx)
+
+        # 3. Spatial fallback: nearest static atoms within 5.0 A (or k-nearest to pocket center)
+        if not matched:
+            query_pts = (
+                cp.sphere_coords
+                if len(cp.sphere_coords) > 0
+                else np.asarray(cp.center, dtype=np.float64).reshape(1, 3)
+            )
+            for sub in static_tree.query_ball_point(query_pts, r=5.0):
+                for idx in sub:
+                    matched.add(int(idx))
+            if not matched:
+                k_near = min(20, n_static)
+                _, nearest = static_tree.query(np.asarray(cp.center, dtype=np.float64), k=k_near)
+                for idx in np.atleast_1d(nearest):
+                    matched.add(int(idx))
+
+        valid_indices = np.array(
+            sorted(i for i in matched if 0 <= i < n_static),
+            dtype=np.int64,
+        )
+        if len(valid_indices) > 0:
+            remapped_residues = sorted({static_atoms[i].residue_key for i in valid_indices})
+            remapped_resnames = sorted({static_atoms[i].residue_label for i in valid_indices})
+        else:
+            remapped_residues = list(cp.residues)
+            remapped_resnames = list(cp.residue_names)
+
+        remapped.append(
+            replace(
+                cp,
+                atom_indices=valid_indices,
+                residues=remapped_residues,
+                residue_names=remapped_resnames,
+            )
+        )
+
+    return remapped
+
+
 def classify_protein_pockets(
     ctx: Tab4InputContext,
     enable_online_annotation: bool = False,
@@ -383,9 +472,14 @@ def classify_protein_pockets(
         )
         md_frames_analyzed = md_summary.md_frames_analyzed
         report_warnings.extend(md_summary.warnings)
-        # Append any newly emerged cryptic pockets so they receive descriptors & classification
+        # Append any newly emerged cryptic pockets so they receive descriptors & classification,
+        # remapping MD atom indices onto static `atoms` so bounds (0 <= idx < len(atoms)) always hold.
         if md_summary.cryptic_pockets:
-            raw_pockets = list(raw_pockets) + list(md_summary.cryptic_pockets)
+            remapped_cryptic = _remap_cryptic_pockets_to_static_atoms(
+                md_summary.cryptic_pockets,
+                atoms,
+            )
+            raw_pockets = list(raw_pockets) + remapped_cryptic
 
     if not raw_pockets:
         report_warnings.append("No candidate pockets detected on the provided receptor structure.")
